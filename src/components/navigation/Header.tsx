@@ -28,7 +28,6 @@ export function Header() {
     }
   ];
 
-  // TODO: Style mobile menu
   // TODO: Implement focus trap for mobile menu
   // TODO: Return focus to menu button on close
   // TODO: Close menu on outside click

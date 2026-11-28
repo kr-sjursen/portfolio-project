@@ -18,13 +18,13 @@ const contactLinks = [
     link: 'https://www.linkedin.com/in/kristian-sjursen-785436390/',
     icon: FaLinkedin
   },
-  { // TODO: Set up an email specific for contact when going live.
+  {
     label: 'Email',
     link: 'mailto:kr.sjursen@gmail.com',
     icon: FaEnvelope
   }
 ];
-
+// TODO: Set up a single source for contact info.
 // TODO: Add legal links if needed.
 // TODO: Add version controller so I can update the version easily without thinking about it.
 export function Footer() {

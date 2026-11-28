@@ -4,6 +4,7 @@ export function Hero() {
   /**
    * Notes:
    * - Have an image or illustration of either myself or something representative of me.
+   * - Include one prominent contact or "let's talk" link in hero
    */
   return (
   <section

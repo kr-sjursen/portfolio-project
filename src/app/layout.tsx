@@ -43,8 +43,6 @@ import { Header } from '@/components/navigation/Header';
 import { Footer } from '@/components/navigation/Footer';
 
 // TODO: Ensure that there is more white space around sections
-// TODO: Ensure that links to sections can be clicked multiple times, and still work
-// TODO: Componentize more parts of the website.
 /**
  * Notes:
  * - Avoid loading screens (obviously).
@@ -52,9 +50,13 @@ import { Footer } from '@/components/navigation/Footer';
  * - Avoid big distractions.
  * - No pop-ups or chat boxes.
  * - Any animations should either be subtle, or have a toggle.
+ * - Components should be simple and reusable.
+ * 
+ * - Consider adding a playground page for small experimental stuff.
  * 
  * - Consider a space-themed variant as a theme.
  * - Do a snow effect for winter theme.
+ * - Pure HTML, no CSS theme?
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const isDev = process.env.NODE_ENV === 'development';

@@ -3,8 +3,6 @@
 import { useState, useEffect } from 'react';
 import { BsCaretDownFill } from 'react-icons/bs';
 
-// TODO: Ensure that no flash of default theme occurs on load
-// TODO: Add a theme that is purely HTML, no CSS.
 export function ThemeSelect() {
   const themes = [
     'default',

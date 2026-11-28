@@ -3,8 +3,6 @@
 import { useEffect, useState } from 'react';
 import { LuArrowUp } from 'react-icons/lu';
 
-// TODO: Ensure it is accessible
-
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
   const [bottom, setBottom] = useState(16);
@@ -46,6 +44,7 @@ export function ScrollToTop() {
   if (!isVisible) return null;
 
   // TODO: Add soft animation on appear and disappear
+  // TODO: Ensure that the active element is sent to top after button press
   return (
     <div
       className='fixed right-6 sm:right-4 z-99'

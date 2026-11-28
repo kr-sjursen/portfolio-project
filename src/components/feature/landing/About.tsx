@@ -13,13 +13,13 @@ export function About() {
    * - Consider a timeline of experience.
    * - Consider a tech-tree showing how different skills connect.
    * - Maybe something about what i like about web development.
-   * - What is my favourite thing to build?
-   * - What is something i want to learn next?
-   * - What do i want to create next?
+   *   - What is my favourite thing to build?
+   *   - What is something i want to learn next?
+   *   - What do i want to create next?
+   * - Add a concise intro: who i am, what i build, and what i am looking for.
+   * - Consider adding a Leetcode link?
+   * - Mention my hobbies and/or interests
    */
-  // TODO: Consider adding a Leetcode link?
-  // TODO: Add something about how i keep adding TODOs to my code, like this one?
-  // TODO: Consider adding something about what i do when not coding.
   return (
     <section
       id='about'

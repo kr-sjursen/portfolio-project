@@ -2,31 +2,27 @@ import { Logo } from '@/components/Logo';
 import { FaGithub } from 'react-icons/fa';
 import { FaLinkedin } from 'react-icons/fa';
 import { FaEnvelope } from 'react-icons/fa';
+import { contact, portfolio } from '@/util/data';
 
-const repoLink = 'https://github.com/kr-sjursen';
-const issueLink = 'https://github.com/kr-sjursen/portfolio-project/issues';
-const version = '0.1.0';
-const year = 2026;
 const contactLinks = [
   {
     label: 'GitHub',
-    link: 'https://github.com/kr-sjursen',
+    link: contact.github,
     icon: FaGithub
   },
   {
     label: 'LinkedIn',
-    link: 'https://www.linkedin.com/in/kristian-sjursen-785436390/',
+    link: contact.linkedin,
     icon: FaLinkedin
   },
   {
     label: 'Email',
-    link: 'mailto:kr.sjursen@gmail.com',
+    link: 'mailto:' + contact.email,
     icon: FaEnvelope
   }
 ];
-// TODO: Set up a single source for contact info.
+
 // TODO: Add legal links if needed.
-// TODO: Add version controller so I can update the version easily without thinking about it.
 export function Footer() {
   return (
     <footer
@@ -73,15 +69,15 @@ export function Footer() {
         border-t border-portfolio-tertiary pt-8 font-mono
         w-fit sm:w-full mx-auto sm:mx-0
       '>
-        <p className=''>© {year} Kristian Sjursen</p>
+        <p className=''>© {portfolio.year} Kristian Sjursen</p>
         <a
-          href={repoLink}
+          href={portfolio.repo}
           className='hover:underline hover:decoration-portfolio-accent'
         >
-          <p>Version {version}</p>
+          <p>Version {portfolio.version}</p>
         </a>
         <a
-          href={issueLink}
+          href={portfolio.issues}
           className='hover:underline hover:decoration-portfolio-accent'
         >
           Report Issue

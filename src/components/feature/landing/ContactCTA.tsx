@@ -1,19 +1,20 @@
 import { ContactForm } from '@/components/feature/contact/ContactForm';
 import { ContactCard } from '@/components/feature/contact/ContactCard';
+import { contact } from '@/util/data';
 
 const contactInfo = [
   {
-    Contact: 'kr.sjursen@gmail.com',
+    Contact: contact.email,
     Type: 'Email',
     Subtitle: 'Reach me anytime'
   },
   {
-    Contact: 'https://www.linkedin.com/in/kristian-sjursen-785436390/',
+    Contact: contact.linkedin,
     Type: 'LinkedIn',
     Subtitle: 'Connect with me'
   },
   {
-    Contact: 'Bergen, Norway',
+    Contact: contact.location,
     Type: 'Location',
     Subtitle: 'Remote work available'
   }

@@ -12,6 +12,7 @@ export function About() {
    * - Maybe add a photo.
    * - Consider a timeline of experience.
    * - Consider a tech-tree showing how different skills connect.
+   * - Prefer concrete examples of how i use skills over a long list of technologies.
    * - Maybe something about what i like about web development.
    *   - What is my favourite thing to build?
    *   - What is something i want to learn next?
@@ -45,6 +46,9 @@ export function About() {
         technology and how society uses it. Once I started, I couldn&apos;t stop
         learning new things about how technology has shaped society, and
         culture.
+      </p>
+      <p className='mb-4'>
+        On my free time, I enjoy coding, putting together modlists for games, and reading.
       </p>
       <Education />
       <Skills />

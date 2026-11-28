@@ -8,6 +8,7 @@ export function FeaturedProjects() {
    * Notes:
    * - Consider a "load more projects" button at the end?
    * - Choose how many to show on initial load based on screen size
+   * - Start with a few well-presented projects rather than many
    */
   return (
     <section

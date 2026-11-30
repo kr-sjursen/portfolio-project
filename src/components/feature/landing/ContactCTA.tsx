@@ -31,6 +31,7 @@ const contactInfo = [
  * - Consider adding a subtitle for context? (like "Have a project in mind? I'd love to hear about it.")
  */
 export function ContactCTA() {
+  // TODO: Fix cards changing size on message length or error display.
   return (
     <section
       id='contact'

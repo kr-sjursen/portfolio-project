@@ -1,7 +1,8 @@
 import Form from 'next/form'
-import { FaPhone, FaPen } from 'react-icons/fa';
+import { FaPen } from 'react-icons/fa';
 import { IoPerson, IoMailSharp } from 'react-icons/io5';
 import { LinkButton } from '@/components/buttons/LinkButtons'
+import { MessageField } from '@/components/feature/contact/MessageField'
 
 const required = <span className='text-red-400 ml-1' aria-hidden='true'>*</span>;
 const data = [
@@ -20,14 +21,6 @@ const data = [
     placeholder: 'you@example.com',
     icon: <IoMailSharp />,
     required: true
-  },
-  {
-    id: 'phone',
-    label: 'Phone',
-    type: 'tel',
-    placeholder: 'Optional',
-    icon: <FaPhone />,
-    required: false
   },
   {
     id: 'subject',
@@ -66,11 +59,14 @@ export function ContactForm() {
       >
         Contact Me
       </h3>
-      <div className='flex flex-col sm:flex-row flex-wrap gap-x-4 gap-y-4'>
+      <div className='flex flex-col sm:flex-row flex-wrap gap-4'>
         {data.map(d => (
           <div
             key={d.id}
-            className='flex flex-col gap-1 sm:w-[calc(50%-0.5rem)]'
+            className={`
+              flex flex-col gap-1
+              ${d.id === 'subject' ? 'sm:w-full' : 'sm:w-[calc(50%-0.5rem)]'}
+            `}
           >
             <label
               htmlFor={d.id}
@@ -78,11 +74,7 @@ export function ContactForm() {
             >
               {d.label}{d.required ? required : ''}
             </label>
-            <div className='
-              group flex flex-row gap-3 w-full px-1 items-center
-              border border-portfolio-tertiary rounded-md
-              bg-portfolio-primary
-            '>
+            <div className='group flex flex-row gap-3 w-full px-1 items-center border border-portfolio-tertiary rounded-md bg-portfolio-primary'>
               <span
                 className='ml-1 group-focus-within:text-portfolio-accent'
                 aria-hidden='true'
@@ -105,24 +97,7 @@ export function ContactForm() {
           </div>
         ))}
       </div>
-      <div className='flex flex-col gap-2'>
-        <label htmlFor='message'>Message{required}</label>
-        <textarea
-          id='message'
-          name='message'
-          rows={4}
-          placeholder='Your message'
-          className='
-            w-full min-h-24 px-4 p-2
-            field-sizing-content
-            bg-portfolio-primary
-            text-kv-white
-            border border-portfolio-tertiary rounded-md
-            focus:outline-1 focus:outline-portfolio-accent
-          '
-          required
-        />
-      </div>
+      <MessageField required={required} />
       <LinkButton
         Text='Send'
         Type='submit'

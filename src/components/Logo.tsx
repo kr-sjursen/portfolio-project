@@ -3,10 +3,18 @@ import { BsArchiveFill } from 'react-icons/bs';
 
 interface LogoProps {
   className?: string;
+  hasLink?: boolean;
 }
 
 // TODO: Swap icon for actual logo
-export function Logo({ className }: LogoProps) {
+export function Logo({ className, hasLink = true }: LogoProps) {
+  const logo = (
+    <BsArchiveFill
+      className='h-6 w-6 group-hover:text-portfolio-accent'
+      aria-label='Logo'
+    />
+  )
+  if (!hasLink) return logo;
   return (
     <Link
       href='/'
@@ -15,10 +23,7 @@ export function Logo({ className }: LogoProps) {
         ${className}
       `}
     >
-      <BsArchiveFill
-        className='h-6 w-6'
-        aria-label='Logo'
-      />
+      {logo}
     </Link>
   )
 }

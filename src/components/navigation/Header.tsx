@@ -41,13 +41,16 @@ export function Header() {
       </Link>
       <nav className='flex grow flex-wrap items-center gap-2 my-1 sm:my-3 sm:flex-nowrap'>
         <div className='group flex flex-row gap-2 *:rounded-xs *:focus:outline-1 *:focus:outline-offset-3 *:focus:outline-portfolio-accent'>
-          <Logo className='group-hover:text-portfolio-accent' />
           <Link
             href='/'
             onClick={() => setMenuOpen(false)}
-            className='hover:underline hover:underline-offset-3 hover:decoration-portfolio-accent'
+            className='group flex flex-row-reverse gap-2 *:rounded-xs *:focus:outline-1 *:focus:outline-offset-3 *:focus:outline-portfolio-accent hover:underline hover:underline-offset-3 hover:decoration-portfolio-accent'
           >
             My Portfolio
+            <Logo
+              className='group-hover:text-portfolio-accent!'
+              hasLink={false}
+            />
           </Link>
         </div>
 
@@ -96,7 +99,7 @@ export function Header() {
               <Link
                 href={href}
                 className='group-hover:underline group-hover:underline-offset-2 group-hover:decoration-portfolio-accent py-1 px-2'
-                //onClick={() => setMenuOpen(false)}
+                aria-label={`Go to ${label} section`}
                 onClick={(event) => {
                   if (
                     event.defaultPrevented ||

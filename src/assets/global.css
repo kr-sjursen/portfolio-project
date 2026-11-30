@@ -8,6 +8,7 @@
   --portfolio-secondary: #1d1d1d;
   --portfolio-tertiary: #555;
   --portfolio-accent: #f90;
+  --portfolio-accent-light: #ffb84d;
   --portfolio-accent-dark: #dd7e12;
 }
 
@@ -19,6 +20,7 @@
   --color-portfolio-secondary: var(--portfolio-secondary);
   --color-portfolio-tertiary: var(--portfolio-tertiary);
   --color-portfolio-accent: var(--portfolio-accent);
+  --color-portfolio-accent-light: var(--portfolio-accent-light);
   --color-portfolio-accent-dark: var(--portfolio-accent-dark);
 }
 

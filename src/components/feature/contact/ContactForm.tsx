@@ -34,7 +34,6 @@ const data = [
 
 // TODO: Add a confirmation message after submit.
 // TODO: Add form validation feedback.
-// TODO: Limit message length to something reasonable like 2000 chars.
 // TODO: Test form fields with long input to ensure layout holds.
 export function ContactForm() {
   return (

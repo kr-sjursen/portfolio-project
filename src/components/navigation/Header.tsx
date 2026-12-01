@@ -1,44 +1,40 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LuMenu, LuX } from 'react-icons/lu';
 import { Logo } from '@/components/Logo';
+import { SkipLink } from '@/components/navigation/SkipLink';
 // import { ThemeSelect } from '@/components/navigation/ThemeSelect';
+
+const links = [
+  {
+    href: '#about',
+    label: 'About',
+  },
+  {
+    href: '#accessibility',
+    label: 'Accessibility',
+  },
+  {
+    href: '#projects',
+    label: 'Projects',
+  },
+  {
+    href: '#contact',
+    label: 'Contact',
+  }
+];
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const links = [
-    {
-      href: '#about',
-      label: 'About',
-    },
-    {
-      href: '#accessibility',
-      label: 'Accessibility',
-    },
-    {
-      href: '#projects',
-      label: 'Projects',
-    },
-    {
-      href: '#contact',
-      label: 'Contact',
-    }
-  ];
-
-  // TODO: Implement focus trap for mobile menu
+  // TODO: Implement esc key escape for mobile menu
   // TODO: Return focus to menu button on close
   // TODO: Close menu on outside click
   return (
     <header className='flex flex-row w-full top-0 px-4 sm:pr-8 bg-portfolio-primary text-kv-white text-lg shadow-md shadow-portfolio-primary/50 sticky z-98 border-b border-portfolio-tertiary'>
-      <Link
-        href='#main'
-        className='absolute left-0 top-0 bg-portfolio-accent py-2 px-4 z-99 transform -translate-y-full focus:translate-y-0 transition focus:bg-portfolio-accent focus:text-kv-black'
-      >
-        Skip to content
-      </Link>
+      <SkipLink />
       <nav className='flex grow flex-wrap items-center gap-2 my-1 sm:my-3 sm:flex-nowrap'>
         <div className='group flex flex-row gap-2 *:rounded-xs *:focus:outline-1 *:focus:outline-offset-3 *:focus:outline-portfolio-accent'>
           <Link

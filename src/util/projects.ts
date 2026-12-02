@@ -8,7 +8,7 @@ export type projectItem = {
   hasImage: boolean;
   image?: string;
 
-  hasGithub: boolean;
+  hasGithub: boolean; // TODO: auto-detect from github field instead of manually setting
   github?: string;
   hasCaseStudy: boolean;
   caseStudyPath?: string;

@@ -13,10 +13,26 @@ type Week = {
   contributionDays: ContributionDay[];
 };
 
+// TODO: Clean up and simplify all the useEffects and refs
 export function ContributionGrid({ weeks }: { weeks: Week[] }) {
   const [weekLimit, setWeekLimit] = useState(24);
   const visibleWeeks = weeks.slice(-weekLimit);
   const days = visibleWeeks.flatMap((week) => week.contributionDays);
+  const monthLabels = visibleWeeks.flatMap((week, weekIndex) => {
+    const monthStart = week.contributionDays.find((day) => day.date.endsWith('-01'));
+    const date = monthStart?.date ??
+      (weekIndex === 0 ? week.contributionDays[0]?.date : undefined);
+
+    if (!date) return [];
+
+    return [{
+      weekIndex,
+      label: new Intl.DateTimeFormat('en', {
+        month: 'short',
+        timeZone: 'UTC',
+      }).format(new Date(`${date}T00:00:00Z`)),
+    }];
+  });
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const tooltipRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -118,28 +134,44 @@ export function ContributionGrid({ weeks }: { weeks: Week[] }) {
     return () => media.removeEventListener('change', updateWeekLimit);
   }, []);
 
-  // TODO: Clean up divs where possible for simpler and/or more semantic structure.
-  // TODO: Get rid of the buttons!
   return (
     <div ref={containerRef} className='relative order-1 mb-2'>
-      <div className='overflow-x-auto'>
-        <div className='flex w-max gap-1' aria-label='Daily GitHub contributions'>
+      <table className='overflow-x-auto'>
+        <caption className='sr-only'>Contribution Graph</caption>
+        <thead>
+          <tr
+            className='grid w-max gap-1'
+            style={{ gridTemplateColumns: `repeat(${visibleWeeks.length}, 0.75rem)`}}
+          >
+            {monthLabels.map(({ weekIndex, label }) => (
+              <th // TODO: Only show month if it contains the first day of the month
+                key={weekIndex}
+                className='whitespace-nowrap text-left text-xs font-normal'
+                style={{ gridColumnStart: weekIndex + 1 }}
+              >
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className='flex w-max gap-1'>
           {visibleWeeks.map((week) => (
-            <div key={week.contributionDays[0].date} className='grid grid-rows-7 gap-1'>
+            <tr // Week row
+              key={week.contributionDays[0].date}
+              className='grid grid-rows-7 gap-1'
+            >
               {week.contributionDays.map((day) => {
                 const index = days.findIndex((item) => item.date === day.date);
 
                 return (
-                  <button
+                  <th
                     key={day.date}
-                    ref={(element) => { buttons.current[index] = element; }}
-                    type='button'
                     tabIndex={cursor === index ? 0 : -1}
                     aria-label={`${day.contributionCount} contributions on ${day.date}`}
                     aria-describedby={active === index && position ? tooltipId : undefined}
                     className='h-3 w-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
                     style={{ backgroundColor: day.color, gridRowStart: day.weekday + 1 }}
-                    onKeyDown={(event) => handleKeyDown(event, index)}
+                    /*onKeyDown={(event) => handleKeyDown(event, index)}
                     onFocus={() => {
                       setCursor(index);
                       setFocused(index);
@@ -151,18 +183,24 @@ export function ContributionGrid({ weeks }: { weeks: Week[] }) {
                       setDismissed(false);
                     }}
                     onMouseLeave={(event) => {
-                      if (!tooltipRef.current?.contains(event.relatedTarget as Node | null)) {
+                      const nextTarget = event.relatedTarget;
+                      const isEnteringTooltip =
+                        nextTarget instanceof Node && tooltipRef.current?.contains(nextTarget);
+
+                      if (!isEnteringTooltip) {
                         setHovered(null);
                       }
                     }}
+                  />*/
                   />
                 );
               })}
-            </div>
+            </tr>
           ))}
-        </div>
-      </div>
+        </tbody>
+      </table>
 
+      {/* Tooltip for contributions */}
       {active !== null && position && (
         <div
           ref={tooltipRef}

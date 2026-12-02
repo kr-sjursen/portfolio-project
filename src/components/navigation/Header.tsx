@@ -29,9 +29,38 @@ const links = [
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // TODO: Implement esc key escape for mobile menu
-  // TODO: Return focus to menu button on close
-  // TODO: Close menu on outside click
+  // Escape key closes menu
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
+  // Close menu on outside focus
+  useEffect(() => {
+    const onFocus = (e: FocusEvent) => {
+      if (menuOpen && !e.composedPath().includes(document.getElementById('primary-navigation')!)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('focusin', onFocus);
+    return () => document.removeEventListener('focusin', onFocus);
+  }, [menuOpen]);
+
+  // Close menu on outside click
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (menuOpen && !e.composedPath().includes(document.getElementById('primary-navigation')!)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [menuOpen]);
+
   return (
     <header className='flex flex-row w-full top-0 px-4 sm:pr-8 bg-portfolio-primary text-kv-white text-lg shadow-md shadow-portfolio-primary/50 sticky z-98 border-b border-portfolio-tertiary'>
       <SkipLink />

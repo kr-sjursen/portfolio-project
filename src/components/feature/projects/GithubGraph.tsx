@@ -77,9 +77,16 @@ async function Streak({ days }: { days: ContributionDay[] }) {
   const streak = getCurrentStreak(days);
 
   return (
-    <>
-      Current streak: {streak} {streak === 1 ? 'day' : 'days'}
-    </>
+    <p className='flex'>
+      <span className='mr-1'>
+        Current streak: </span>{streak} {streak === 1 ? 'day' : 'days'}
+      <span
+        className='order-first'
+        aria-hidden='true'
+      >
+        &#128293;
+      </span>
+    </p>
   );
 }
 
@@ -134,6 +141,8 @@ export async function GithubGraph() {
     calendar = await getContributionCalendar();
   } catch (error) {
     console.error('Unable to load GitHub contributions:', error);
+    // TODO: Style this message better
+    // TODO: Offer a solution? (link to GitHub profile?)
     return <p>GitHub contributions are temporarily unavailable.</p>;
   }
   const days = calendar.weeks.flatMap((week) => week.contributionDays);
@@ -157,11 +166,11 @@ export async function GithubGraph() {
       </h2>
       <p className='order-2'>{calendar.totalContributions} contributions in the past year</p>
       <p className='order-3'>{activeDays} active days in the past year</p>
-      <p className='order-4'>
+      <div className='order-4'>
         <Suspense fallback='Current streak: …'>
           <Streak days={days} />
         </Suspense>
-      </p>
+      </div>
 
       <ContributionGrid weeks={calendar.weeks.slice(-WEEKS_TO_SHOW)} />
     </section>

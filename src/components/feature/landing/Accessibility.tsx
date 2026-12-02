@@ -6,8 +6,9 @@ export function Accessibility() {
    * - Rewrite the story and make sure that i don't imply that the use of screen readers in general is exhausting, just while using inaccessible sites.
    * - Consider answering what, why, who and so on.
    */
+  // TODO: Refine this!
   return (
-    <article
+    <section
       id='accessibility'
       className='
         flex flex-col gap-4 max-w-300
@@ -57,6 +58,6 @@ export function Accessibility() {
         <p>It helps with usability too.</p>
         <p>It benefits everyone, but it shouldn&apos;t have to be that way for it to be important. If i can improve the experience for even just one person, it&apos;s worth it.</p>
       </section>
-    </article>
+    </section>
   )
 }

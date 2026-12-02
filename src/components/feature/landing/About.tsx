@@ -21,6 +21,7 @@ export function About() {
    * - Consider adding a Leetcode link?
    * - Mention my hobbies and/or interests
    */
+  // TODO: Refine this!
   return (
     <section
       id='about'

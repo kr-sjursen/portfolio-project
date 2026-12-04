@@ -77,11 +77,17 @@ async function Streak({ days }: { days: ContributionDay[] }) {
   const streak = getCurrentStreak(days);
 
   return (
-    <p className='flex'>
-      <span className='mr-1'>
-        Current streak: </span>{streak} {streak === 1 ? 'day' : 'days'}
+    <p
+      className='
+        flex w-fit px-4 py-2 pr-6
+        bg-portfolio-secondary border border-portfolio-tertiary rounded-lg
+      '
+      title='Current streak'
+    >
+      <span className='mr-2'>Current streak:</span>
+      {streak} {streak === 1 ? 'day' : 'days'}
       <span
-        className='order-first'
+        className='order-first pr-1'
         aria-hidden='true'
       >
         &#128293;
@@ -152,7 +158,7 @@ export async function GithubGraph() {
     <section
       id='github-contributions'
       className='
-        flex flex-col mx-auto w-max mb-8 px-4 py-2
+        flex flex-col mx-auto w-max mb-8 px-6 py-4
         bg-portfolio-primary
         border border-portfolio-tertiary rounded-lg
       '
@@ -162,7 +168,7 @@ export async function GithubGraph() {
         id='github-contributions-title'
         className='order-first text-xl text-center'
       >
-        GitHub Contributions
+        GitHub Activity
       </h2>
       <p className='order-2'>{calendar.totalContributions} contributions in the past year</p>
       <p className='order-3'>{activeDays} active days in the past year</p>

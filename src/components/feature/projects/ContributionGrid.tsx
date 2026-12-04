@@ -12,10 +12,8 @@ type Week = {
 export function ContributionGrid({ weeks }: { weeks: Week[] }) {
   const monthLabels = weeks.flatMap((week, weekIndex) => {
     const monthStart = week.contributionDays.find((day) => day.date.endsWith('-01'));
-    const date =
-      monthStart?.date ?? (weekIndex === 0 ? week.contributionDays[0]?.date : undefined);
 
-    if (!date) return [];
+    if (!monthStart) return [];
 
     return [
       {
@@ -23,13 +21,11 @@ export function ContributionGrid({ weeks }: { weeks: Week[] }) {
         label: new Intl.DateTimeFormat('en', {
           month: 'short',
           timeZone: 'UTC',
-        }).format(new Date(`${date}T00:00:00Z`)),
+        }).format(new Date(`${monthStart.date}T00:00:00Z`)),
       },
     ];
   });
 
-  // TODO: Only show month names where the 1st of the month appears
-  // TODO: Only show every other month label
   // TODO: Add contribution count tooltip
   // TODO: Ensure that the grid can be navigated easily
   // TODO: Ensure the grid is accessible

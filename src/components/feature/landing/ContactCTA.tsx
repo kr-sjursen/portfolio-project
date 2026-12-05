@@ -29,6 +29,7 @@ const contactInfo = [
  * - Set up a CMS for managing form responses.
  * - Improve title to be more engaging (like "Let's build something" but less generic)
  * - Consider adding a subtitle for context? (like "Have a project in mind? I'd love to hear about it.")
+ * - What am i looking for, and why? 30-60 words.
  */
 export function ContactCTA() {
   // TODO: Fix cards changing size on message length or error display.

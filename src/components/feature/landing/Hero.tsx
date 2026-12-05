@@ -6,6 +6,7 @@ export function Hero() {
    * Notes:
    * - Have an image or illustration of either myself or something representative of me.
    * - Include one prominent contact or "let's talk" link in hero
+   * - Who am i? 30-50 words. what i do, what i specialize in, and a brief intro.
    */
   return (
   <section

@@ -20,6 +20,7 @@ export function About() {
    * - Add a concise intro: who i am, what i build, and what i am looking for.
    * - Consider adding a Leetcode link?
    * - Mention my hobbies and/or interests
+   * - How did i get here? 150-250 words. Background,education, experience, interests and career direction.
    */
   // TODO: Refine this!
   return (

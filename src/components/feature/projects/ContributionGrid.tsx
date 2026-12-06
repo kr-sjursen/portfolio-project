@@ -1,3 +1,5 @@
+import { ContributionTooltip } from './ContributionTooltip';
+
 type ContributionDay = {
   date: string;
   weekday: number;
@@ -26,9 +28,7 @@ export function ContributionGrid({ weeks }: { weeks: Week[] }) {
     ];
   });
 
-  // TODO: Add contribution count tooltip
-  // TODO: Ensure that the grid can be navigated easily
-  // TODO: Ensure the grid is accessible
+  // TODO: Ensure that the grid can be navigated easily and is accessible
   return (
     <div className='relative order-1 mb-2'>
       <table className='overflow-x-auto'>
@@ -50,21 +50,34 @@ export function ContributionGrid({ weeks }: { weeks: Week[] }) {
           </tr>
         </thead>
         <tbody className='flex w-max gap-1'>
-          {weeks.map((week) => (
+          {weeks.map((week, weekIndex) => (
             <tr
               key={week.contributionDays[0].date}
               className='grid grid-rows-7 gap-1'
             >
               {week.contributionDays.map((day) => (
-                <th
+                <td
                   key={day.date}
-                  aria-label={`${day.contributionCount} contributions on ${day.date}`}
                   className='h-3 w-3 rounded-sm'
                   style={{
                     backgroundColor: day.color,
                     gridRowStart: day.weekday + 1,
                   }}
-                />
+                  aria-label={
+                    day.contributionCount === 0
+                      ? `No contributions on ${day.date}`
+                      : undefined
+                  }
+                >
+                  {day.contributionCount > 0 && (
+                    <ContributionTooltip
+                      date={day.date}
+                      count={day.contributionCount}
+                      color={day.color}
+                      alignRight={weekIndex >= weeks.length / 2}
+                    />
+                  )}
+                </td>
               ))}
             </tr>
           ))}

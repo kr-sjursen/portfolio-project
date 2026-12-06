@@ -4,6 +4,7 @@ import { cacheLife } from 'next/cache';
 import { ContributionGrid } from './ContributionGrid';
 
 // TODO: Clean up the file and maybe move Streak elsewhere
+// TODO: Consider adding an explanation for the contribution color.
 
 type ContributionDay = {
   date: string;

@@ -37,7 +37,7 @@ export function Hero() {
       <span>Accessibility-focused</span>
     </div>
     <div className='flex flex-col gap-4 mb-4'>
-      <p>I&apos;m a web developer specializing in responsive, accessible interfaces, with experience in React, Next.js, JavaScript, and PHP.</p>
+      <p>I enjoy building accessible, responsive web experiences and finding simpler solutions to complex problems. With a background in Digital Culture and a creative approach to programming, I care as much about how websites work as who can use them.</p>
       <p className='text-sm text-kv-white/70'>Based in {contact.location}</p>
     </div>
     <div className='flex flex-col sm:flex-row gap-4'>

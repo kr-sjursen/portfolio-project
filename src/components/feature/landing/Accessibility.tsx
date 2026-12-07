@@ -23,11 +23,61 @@ export function Accessibility() {
         >
           Why accessibility?
         </h2>
-        <p>I have been lucky to learn about accessibility early in my career through various projects and courses, as well as personal study.</p>
-        <p>What got me hooked was a lecture where a blind guest speaker shared their experience, and simply navigated the web using a screen reader. There are many lectures that left me exhausted afterwards, but this one might just have been the roughest one. The act of sitting there and having to listen to the screen reader for one lecture was exhausting, and i only had to listen to it for a relatively short time. The idea of having to navigate the web like that regularly, on websites not built with accessibility in mind, was infuriating.</p>
-        <p>So I decided to focus on making my work accessible.</p>
+        <p>
+          Accessibility has been a recurring theme throughout my life. Through
+          personal experiences and the experiences of people around me,
+          I&apos;ve seen how seemingly ordinary enviroments can create
+          unnecessary barriers to participation.
+        </p>
+        <p>
+          During my studies in Digital Culture, a guest lecture featuring a
+          screen-reader demonstration made me more aware of how these barriers
+          translate into digital spaces- It encouraged me to think more
+          critically about the websites i build, not only in terms of how they
+          look, but also how they are experienced by different users.
+        </p>
+        <p>
+          Today, accessibility is a central part of my approach to web
+          development. I enjoy identifying barriers, understanding why they
+          exist, and finding practical ways to remove them.
+        </p>
+        <p>
+          Accessible design often improves usability for everyone, but I
+          don&apos;t believe that it needs to benefit everyone to be worthwhile.
+          Improving someone&apos;s ability to participate is a meaningful
+          achievement in itself.
+        </p>
         <p>It&apos;s a responsibility I take seriously in all my projects.</p>
       </div>
+
+      <section
+        id='accessibility-simple'
+        aria-labelledby='accessibility-simple-title'
+      >
+        <h3
+          id='accessibility-simple-title'
+          className='text-2xl'
+        >
+          Keep it simple. Make it accessible
+        </h3>
+        <p>
+          One of my favourite parts of development is what I&apos;ve come to
+          call &quot;squashing divs&quot; - revisiting existing code,
+          questioning unnecessary complexity, and finding simpler, more
+          meaningful structures.
+        </p>
+        <p>
+          I believe good development isn&apos;t always about adding something
+          new. Sometimes, the most rewarding improvements come from removing
+          unnecessary code, choosing more appropriate HTML elements, or making
+          an existing interface easier to navigate.
+        </p>
+        <p>
+          To me, a successful website isn&apos;t just one that looks good. It
+          should also be understandable, maintainable, and accessible to the
+          people who use it.
+        </p>
+      </section>
 
       <section
         id='accessibility-improved'

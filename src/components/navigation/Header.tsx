@@ -26,6 +26,8 @@ const links = [
   }
 ];
 
+// TODO: Clean up menu handling logic
+// TODO: Try to use Node.contains() instead of composedPath()
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 

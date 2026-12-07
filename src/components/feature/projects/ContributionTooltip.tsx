@@ -55,6 +55,7 @@ const formattedDate = `${month} ${day}${suffix} ${parsedDate.getUTCFullYear()}`;
 
 // TODO: Consider centering the tooltip above the day block.
 // TODO: Add a comic book style arrow to the tooltip to point to the day block.
+// TODO: Currently each tooltip is a separate client component with its own state and effects. This should be centralized for better performance.
   return (
     <div
       className='relative h-full w-full hover:z-10 focus-within:z-10'

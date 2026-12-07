@@ -24,6 +24,10 @@ export function MessageField({required}: Props) {
   // TODO: Announce too short message error (maybe only when user tries to submit)
   // TODO: Wait with display and announcement of too short message until user stops typing
   // TODO: Make the error discoverable on refocus
+  // TODO: Consider changing the character limit only being visible later, and instead communicate the limit before typing.
+  // TODO: Fix error not being associated with the textarea (aria-describedby).
+  // TODO: Aria-invalid should also reflect other reported validation errors.
+  // TODO: Short-message errors appear immediately, consider validating on blur or submit instead.
   return (
     <div className='flex flex-col gap-2'>
       <label htmlFor='message'>Message{required}</label>

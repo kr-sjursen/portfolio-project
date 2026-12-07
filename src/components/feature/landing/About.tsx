@@ -21,6 +21,7 @@ export function About() {
    * - Consider adding a Leetcode link?
    * - Mention my hobbies and/or interests
    * - How did i get here? 150-250 words. Background,education, experience, interests and career direction.
+   * - Consider adding something about who i am outside of work
    */
   // TODO: Refine this!
   return (
@@ -40,17 +41,35 @@ export function About() {
         About Me
       </h2>
       <p>
-        I build accessible web experiences. I enjoy creating user-friendly
-        websites. I focus on accessibility.
+        I&apos;ve always been curious about how things work. As a child, that
+        meant taking apart electronic devices to see how they worked. I would
+        spend hours listening to my parents as they experimented with their own
+        websites, trying to program in features such as falling snow or
+        reflective effects. Today it means building, exploring, and improving
+        digital experiences of my own.
       </p>
-      <p className='mb-4'>
-        I also enjoy studying Digital Culture, which has shaped my view on
-        technology and how society uses it. Once I started, I couldn&apos;t stop
-        learning new things about how technology has shaped society, and
-        culture.
+      <p>
+        Coming from an artistic background, I discovered web development while
+        studying Digital Culture at the University of Bergen. Programming opened
+        up a new way for me to be creative. In a way it felt like discovering a
+        realistic form of magic: if i could imagine something, there was a good
+        chance I could bring it to life through code.
       </p>
-      <p className='mb-4'>
-        On my free time, I enjoy coding, putting together modlists for games, and reading.
+      <p>
+        Today, my primary focus is front-end development and web accessibility.
+        I particularly enjoy simplifying existing code, building reusable
+        components, and finding ways to make websites easier to use and
+        maintain.
+      </p>
+      <p>
+        Through my work at Jobloop, I&apos;ve also discovered how rewarding it
+        is to work alongside developers who share their knowledge, explore new
+        ideas, and learn from one another.
+      </p>
+      <p>
+        I&apos;m continually expanding my technical knowledge, with the
+        long-term goal of becoming a well-rounded developer with a strong
+        understanding of accessibility.
       </p>
       <Education />
       <Skills />

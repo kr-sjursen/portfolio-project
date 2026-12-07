@@ -53,10 +53,18 @@ export function ContactCTA() {
           Let&apos;s Talk!
         </h2>
         <p>
-          I&apos;m always looking to connect and help make the web more
-          accessible, one website at a time. 
+          I&apos;m interested in front-end development opportunities where I can
+          contribute to building accessible and meaningful digital experiences.
         </p>
-        <p>I can be reached via email or LinkedIn, feel free to connect anytime.</p>
+        <p>
+          I particularly enjoy collaborative environments where curiosity,
+          knowledge sharing, and continuous learning are encouraged.
+        </p>
+        <p>
+          Whether you&apos;d like to discuss a professional opportunity,
+          accessibility, or web development in general, I&apos;d love to hear
+          from you.
+        </p>
       </div>
       <div className='flex flex-col md:flex-row flex-wrap lg:flex-nowrap gap-4'>
         <ul

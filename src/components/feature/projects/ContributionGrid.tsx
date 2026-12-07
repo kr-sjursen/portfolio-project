@@ -29,6 +29,10 @@ export function ContributionGrid({ weeks }: { weeks: Week[] }) {
   });
 
   // TODO: Ensure that the grid can be navigated easily and is accessible
+  // TODO: Deal with every day with contributions now having tabIndex={0}, which reintroduces potential lengthy keyboard navigation.
+  // TODO: The visual table columns represent weeks, while the actual HTML table rows represent weeks. This creates a mismatch between the visual and semantic structure.
+  // TODO: Fix touch interactions being explicitly excluded from pointer-based tooltip activation.
+  // TODO: Move the overflow-x-auto from the table to the container div as a surrounding scroll container.
   return (
     <div className='relative order-1 mb-2'>
       <table className='overflow-x-auto'>

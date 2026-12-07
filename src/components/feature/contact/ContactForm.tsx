@@ -35,6 +35,8 @@ const data = [
 // TODO: Add a confirmation message after submit.
 // TODO: Add form validation feedback.
 // TODO: Test form fields with long input to ensure layout holds.
+// TODO: Implement spam protection.
+// TODO: Set up google cloud console to handle form submissions.
 export function ContactForm() {
   return (
     <Form

@@ -21,12 +21,11 @@ export function MessageField({required}: Props) {
     return () => clearTimeout(timer);
   }, [value]);
 
-  // TODO: Announce too short message error (maybe only when user tries to submit)
+  // TODO: Announce too short message error
   // TODO: Wait with display and announcement of too short message until user stops typing
   // TODO: Make the error discoverable on refocus
   // TODO: Consider changing the character limit only being visible later, and instead communicate the limit before typing.
-  // TODO: Fix error not being associated with the textarea (aria-describedby).
-  // TODO: Aria-invalid should also reflect other reported validation errors.
+  // TODO: Aria-invalid should also reflect other reported validation errors (too short, etc).
   // TODO: Short-message errors appear immediately, consider validating on blur or submit instead.
   return (
     <div className='flex flex-col gap-2'>
@@ -35,6 +34,7 @@ export function MessageField({required}: Props) {
         id='message'
         name='message'
         aria-invalid={value.length > maxLength}
+        aria-describedby='message-error'
         placeholder='Your message'
         rows={4}
         minLength={10}
@@ -65,15 +65,13 @@ export function MessageField({required}: Props) {
         <span className='sr-only' aria-live='polite'>
           {countAnnouncement}
         </span>
-        {value.length > maxLength * 0.75 && (
-          <span
-            style={{
-              color: `color-mix(in srgb, var(--portfolio-accent-light), #f87171 ${Math.min(value.length / maxLength, 1) * 100}%)`,
-            }}
-          >
-            {value.length} / {maxLength} characters used
-          </span>
-        )}
+        <span
+          style={{
+            color: `color-mix(in srgb, var(--kv-white), #f87171 ${Math.min(value.length / maxLength, 1) * 100}%)`,
+          }}
+        >
+          {value.length} / {maxLength} characters used
+        </span>
         <span id='message-error' className='text-red-400'>
           {value.length > maxLength && 'Message must be 2000 characters or fewer.'}
           {( value.length > 0 && value.length < 10) && 'Message must be at least 10 characters.'}

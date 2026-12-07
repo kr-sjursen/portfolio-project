@@ -24,7 +24,6 @@ export function MessageField({required}: Props) {
   // TODO: Announce too short message error
   // TODO: Wait with display and announcement of too short message until user stops typing
   // TODO: Make the error discoverable on refocus
-  // TODO: Consider changing the character limit only being visible later, and instead communicate the limit before typing.
   // TODO: Aria-invalid should also reflect other reported validation errors (too short, etc).
   // TODO: Short-message errors appear immediately, consider validating on blur or submit instead.
   return (

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 type Props = {
   required: React.ReactNode,
@@ -12,9 +12,15 @@ export function MessageField({required, isPending}: Props) {
   const [value, setValue] = useState('');
   const maxLength = 2000;
 
-  // TODO: Announce too short message error
-  // TODO: Make the error discoverable on refocus
-  // TODO: Aria-invalid should also reflect other reported validation errors (too short, etc).
+  const [touched, setTouched] = useState(false);
+
+  const error =
+    value.length > maxLength
+      ? 'Message must be 2000 characters or fewer.'
+      : touched && value.length > 0 && value.length < 10
+        ? 'Message must be at least 10 characters.'
+        : '';
+
   return (
     <fieldset
       disabled={isPending}
@@ -24,25 +30,20 @@ export function MessageField({required, isPending}: Props) {
       <textarea
         id='message'
         name='message'
-        aria-invalid={value.length > maxLength}
-        aria-describedby='message-error'
         placeholder='Your message'
         rows={4}
         minLength={10}
         value={value}
-        onBlur={() => {
-          if (value.length < 10) {
-            setCountAnnouncement('Message must be at least 10 characters.');
-          } else {
-            setCountAnnouncement('');
-          };
-        }}
+        aria-describedby='message-error'
+        aria-invalid={Boolean(error)}
+        onBlur={() => setTouched(true)}
         onChange={e => {
           const text = e.currentTarget.value;
           const previousLength = value.length;
           const length = text.length;
 
           setValue(text);
+          setTouched(false);
           e.currentTarget.setCustomValidity(
             length > maxLength ? 'Message must be 2000 characters or fewer.' : ''
           );
@@ -71,10 +72,8 @@ export function MessageField({required, isPending}: Props) {
         >
           {value.length} / {maxLength} characters used
         </span>
-        <span id='message-error' className='text-red-400'>
-          {value.length > maxLength && 'Message must be 2000 characters or fewer.'}
-          {/*( value.length > 0 && value.length < 10) && 'Message must be at least 10 characters.'*/}
-          {countAnnouncement}
+        <span id='message-error' className='text-red-400' aria-live='polite'>
+          {error}
         </span>
       </div>
     </fieldset>

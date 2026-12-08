@@ -47,23 +47,31 @@ const emptyFields: Record<FieldId, string> = {
   subject: ''
 };
 
+type Field = (typeof data)[number];
+function getFieldError(field: Field, input: HTMLInputElement): string {
+  const value = input.value.trim();
+
+  if (input.value === '') return '';
+
+  if (!value) return `${field.label} is required.`;
+  if (value.length > field.maxLength) {
+    return `${field.label} must be ${field.maxLength} characters or fewer.`;
+  }
+
+  if (
+    field.id === 'email' &&
+    (input.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+  ) {
+    return 'Enter a valid email address.'
+  }
+
+  return '';
+}
+
 // TODO: Implement spam protection.
-// TODO: Add form validation feedback.
-// TODO: Ensure that all constraints are properly declared to the user.
-// TODO: Style the status messages.
-/**
- * Contact form component.
- * 
- * Saves the input data if submission fails, so the user doesn't lose it.
- * 
- * Current contact form constraints:
- * [ ]: Full name field: required, max 100 chars.
- * [ ]: Email field: required, valid email, max 254 chars.
- * [ ]: Subject field: required, max 200 chars.
- * [x]: Message field: required, 10-2000 chars.
- */
 export function ContactForm() {
   const [fields, setFields] = useState(emptyFields);
+  const [errors, setErrors] = useState<Partial<Record<FieldId, string>>>({});
   const [messageKey, setMessageKey] = useState(0);
   const initialState: ContactState = { status: 'idle', message: ''};
 
@@ -73,6 +81,7 @@ export function ContactForm() {
         const result = await submitContact(previousState, formData);
 
         if (result.status === 'success') {
+          setErrors({});
           setFields(emptyFields);
           setMessageKey(key => key + 1);
         }
@@ -130,16 +139,32 @@ export function ContactForm() {
                 name={d.id}
                 type={d.type}
                 placeholder={d.placeholder}
-                className='w-full py-1 my-1 rounded-xs focus:outline-1 focus:outline-offset-3 focus:outline-portfolio-accent'
-                maxLength={d.maxLength != null ? d.maxLength : undefined}
-                required={d.required}
                 value={fields[d.id]}
-                onChange={e => setFields(current => ({
-                  ...current,
-                  [d.id]: e.target.value,
-                }))}
+                required={d.required}
+                aria-invalid={Boolean(errors[d.id])}
+                aria-describedby={`${d.id}-error`}
+                onBlur={e => {
+                  const error = getFieldError(d, e.currentTarget);
+                  e.currentTarget.setCustomValidity(error);
+                  setErrors(current => ({ ...current, [d.id]: error }));
+                }}
+                onInvalid={e => {
+                  const error = getFieldError(d, e.currentTarget);
+                  e.currentTarget.setCustomValidity(error);
+                  setErrors(current => ({ ...current, [d.id]: error }));
+                }}
+                onChange={e => {
+                  const input = e.currentTarget;
+                  input.setCustomValidity(getFieldError(d, input));
+                  setFields(current => ({ ...current, [d.id]: input.value }));
+                  setErrors(current => ({ ...current, [d.id]: '' }));
+                }}
+                className='w-full py-1 my-1 rounded-xs focus:outline-1 focus:outline-offset-3 focus:outline-portfolio-accent'
               />
             </div>
+            <span id={`${d.id}-error`} className='text-red-400' aria-live='polite'>
+              {errors[d.id]}
+            </span>
           </fieldset>
         ))}
       </div>

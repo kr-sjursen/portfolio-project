@@ -107,7 +107,7 @@ export function ContactForm() {
     >
       <h3
         id='contact-form-title'
-        className='mx-auto mb-2 px-4 w-fit text-xl text-center border-b border-portfolio-accent'
+        className='mx-auto mb-2 px-4 w-fit text-center border-b border-portfolio-accent'
       >
         Contact Me
       </h3>
@@ -177,7 +177,7 @@ export function ContactForm() {
         <LinkButton
           Text='Send'
           Type='submit'
-          Style='w-full'
+          className='w-full'
           IsButton
         />
       </fieldset>

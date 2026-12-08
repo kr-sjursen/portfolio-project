@@ -46,10 +46,7 @@ export function ContactCTA() {
         flex flex-col gap-4 mb-2
         text-center
       '>
-        <h2
-          id='contact-title'
-          className='text-4xl'
-        >
+        <h2 id='contact-title'>
           Let&apos;s Talk!
         </h2>
         <p>

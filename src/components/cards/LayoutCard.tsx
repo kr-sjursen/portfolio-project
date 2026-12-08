@@ -1,11 +1,11 @@
 interface LayoutCardProps {
   Title: string;
-  Content?: React.ReactNode;
-  Style?: string;
+  children?: React.ReactNode;
+  className?: string;
   Heading?: number;
 }
 
-export function LayoutCard({ Title, Content, Style, Heading }: LayoutCardProps) {
+export function LayoutCard({ Title, className, Heading, children }: LayoutCardProps) {
   const id = Title.toLowerCase().replace(/\s+/g, '-');
 
   // TODO: Add support for different heading levels
@@ -16,7 +16,7 @@ export function LayoutCard({ Title, Content, Style, Heading }: LayoutCardProps) 
       mx-auto mb-8 px-10 py-8
       bg-portfolio-primary rounded-lg
       border border-portfolio-tertiary
-      ${Style || ''}
+      ${className || ''}
     `}
     aria-labelledby={id}
   >
@@ -26,7 +26,7 @@ export function LayoutCard({ Title, Content, Style, Heading }: LayoutCardProps) 
     >
       {Title}
     </h2>
-    {Content}
+    {children}
   </section>
   )
 }

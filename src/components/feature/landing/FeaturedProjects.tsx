@@ -19,10 +19,7 @@ export function FeaturedProjects() {
       '
       aria-labelledby='featured-projects-title'
     >
-      <h2
-        id='featured-projects-title'
-        className='text-3xl text-center'
-      >
+      <h2 id='featured-projects-title' className='text-center'>
         Featured Projects
       </h2>
       <p className='text-center mb-2'>Some projects i have worked on.</p>
@@ -35,10 +32,7 @@ export function FeaturedProjects() {
             '
             aria-labelledby='no-projects-title'
           >
-            <h3
-              id='no-projects-title'
-              className='text-center text-xl mb-2'
-            >
+            <h3 id='no-projects-title' className='text-center mb-2'>
               No projects found
             </h3>
             <p className='text-center'>
@@ -70,7 +64,7 @@ export function FeaturedProjects() {
           Path='https://github.com/kr-sjursen'
           Text='My GitHub profile'
           Icon={<FaGithub />}
-          Style='w-fit'
+          className='w-fit'
           IsExternal
         />
       </div>

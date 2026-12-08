@@ -17,10 +17,7 @@ export function Accessibility() {
       aria-labelledby='accessibility-title'
     >
       <div className='flex flex-col gap-2'>
-        <h2 // Why
-          id='accessibility-title'
-          className='text-3xl text-center'
-        >
+        <h2 id='accessibility-title' className='text-center'>
           Why accessibility?
         </h2>
         <p>
@@ -54,10 +51,7 @@ export function Accessibility() {
         id='accessibility-simple'
         aria-labelledby='accessibility-simple-title'
       >
-        <h3
-          id='accessibility-simple-title'
-          className='text-2xl'
-        >
+        <h3 id='accessibility-simple-title'>
           Keep it simple. Make it accessible
         </h3>
         <p>
@@ -83,10 +77,7 @@ export function Accessibility() {
         id='accessibility-improved'
         aria-labelledby='accessibility-improved-title'
       >
-        <h3 // How
-          id='accessibility-improved-title'
-          className='text-2xl'
-        >
+        <h3 id='accessibility-improved-title'>
           Accessibility can always be improved
         </h3>
         <p>There is always room to make things better. Even small improvements matter.</p>
@@ -98,10 +89,7 @@ export function Accessibility() {
         id='accessibility-benefit'
         aria-labelledby='accessibility-benefit-title'
       >
-        <h3 // Who
-          id='accessibility-benefit-title'
-          className='text-2xl'
-        >
+        <h3 id='accessibility-benefit-title'>
           We all benefit from accessible web experiences
         </h3>
         <p>Accessible sites help everyone navigate better.</p>

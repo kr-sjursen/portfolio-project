@@ -3,7 +3,7 @@ import Link from 'next/link';
 type CommonProps = {
   Text: string;
   Icon?: React.ReactNode;
-  Style?: string;
+  className?: string;
 };
 
 type LinkProps = CommonProps & {
@@ -26,8 +26,8 @@ type ButtonProps = CommonProps & {
  * TODO: Split into separate Link and Button components for clarity and maintainability.
  */
 export function LinkButton(props: LinkProps | ButtonProps) {
-  const { Text, Icon, Style } = props;
-  const className = `
+  const { Text, Icon, className } = props;
+  const style = `
     flex flex-row gap-1 justify-center items-center
     px-4 py-2 rounded-lg
     bg-portfolio-accent-dark
@@ -37,7 +37,7 @@ export function LinkButton(props: LinkProps | ButtonProps) {
     focus:bg-portfolio-accent
     focus:outline-2 focus:outline-portfolio-accent-dark
     focus:-outline-offset-2
-    ${Style ?? ''}
+    ${className ?? ''}
   `;
 
   const content = (
@@ -56,7 +56,7 @@ export function LinkButton(props: LinkProps | ButtonProps) {
       <button
         type={props.Type ?? 'button'}
         onClick={props.OnClick}
-        className={className}
+        className={style}
       >
         {content}
       </button>
@@ -70,7 +70,7 @@ export function LinkButton(props: LinkProps | ButtonProps) {
       href={props.Path}
       target={props.IsExternal ? '_blank' : undefined}
       rel={props.IsExternal ? 'noopener' : undefined}
-      className={className}
+      className={style}
     >
       {content}
     </Element>

@@ -167,7 +167,7 @@ export async function GithubGraph() {
     >
       <h2
         id='github-contributions-title'
-        className='order-first text-xl text-center'
+        className='order-first text-xl! text-center'
       >
         GitHub Activity
       </h2>

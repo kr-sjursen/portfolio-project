@@ -32,7 +32,7 @@ export function ProjectCard({
       '
     >
       <div className='flex flex-col gap-2 w-full grow px-4'>
-        <h3 className='text-2xl'>{Title}</h3>
+        <h3>{Title}</h3>
         <p className='grow'>{Description}</p>
         {Tech &&
           <ul className='flex flex-row flex-wrap gap-2 mb-2'>

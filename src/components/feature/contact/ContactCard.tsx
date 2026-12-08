@@ -30,10 +30,7 @@ export function ContactCard({ Contact, Type, Subtitle }: ContactCardProps) {
       aria-labelledby={`contact-${Type}`}
     >
       <div className='flex flex-col gap-1'>
-        <h3
-          id={`contact-${Type}`}
-          className=''
-        >
+        <h3 id={`contact-${Type}`}>
           {Type}
         </h3>
         {!href && <span>{Contact}</span>}

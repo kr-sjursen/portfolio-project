@@ -36,7 +36,7 @@ export function Footer() {
     >
       <div className='flex flex-col sm:flex-row justify-between gap-6'>
         <div className='flex flex-col gap-2 items-center sm:items-start'>
-          <h2 className='text-lg -mt-1'>Kristian Sjursen</h2>
+          <h2 className='text-lg! -mt-1'>Kristian Sjursen</h2>
           <Logo />
           <p>Web developer</p>
           <p>

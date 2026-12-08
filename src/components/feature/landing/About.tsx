@@ -34,37 +34,25 @@ export function About() {
       aria-labelledby='about-title'
     >
 
-      <h2
-        id='about-title'
-        className='text-3xl text-center'
-      >
+      <h2 id='about-title' className='text-center'>
         About Me
       </h2>
       <p>
-        I&apos;ve always been curious about how things work. As a child, that
-        meant taking apart electronic devices to see how they worked. I would
-        spend hours listening to my parents as they experimented with their own
-        websites, trying to program in features such as falling snow or
-        reflective effects. Today it means building, exploring, and improving
-        digital experiences of my own.
+        I enjoy figuring out how things work, and the internet has always been
+        an endless source of new things to learn about. The web has always
+        fascinated me, and as a kid that led to me downloading websites to see
+        if i could figure out how they were built, with mixed success at best.
       </p>
       <p>
-        Coming from an artistic background, I discovered web development while
-        studying Digital Culture at the University of Bergen. Programming opened
-        up a new way for me to be creative. In a way it felt like discovering a
-        realistic form of magic: if i could imagine something, there was a good
-        chance I could bring it to life through code.
+        While studying Digital Culture at the University of Bergen, I started to
+        learn more about coding and web development, which opened my eyes to
+        just how versatile the digital medium could be. In a way it felt magical.
       </p>
       <p>
         Today, my primary focus is front-end development and web accessibility.
         I particularly enjoy simplifying existing code, building reusable
         components, and finding ways to make websites easier to use and
         maintain.
-      </p>
-      <p>
-        Through my work at Jobloop, I&apos;ve also discovered how rewarding it
-        is to work alongside developers who share their knowledge, explore new
-        ideas, and learn from one another.
       </p>
       <p>
         I&apos;m continually expanding my technical knowledge, with the

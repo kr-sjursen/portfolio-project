@@ -20,10 +20,7 @@ export function Hero() {
     '
     aria-labelledby='hero-title'
   >
-    <h1
-      id='hero-title'
-      className='text-4xl my-2'
-    >
+    <h1 id='hero-title' className='my-2'>
       Hello, I&apos;m <span className='font-bold'>Kristian Sjursen</span>
     </h1>
     <div className='
@@ -44,12 +41,12 @@ export function Hero() {
       <LinkButton
         Path='#projects'
         Text='View my projects' 
-        Style='focus:outline-portfolio-secondary'
+        className='focus:outline-portfolio-secondary'
       />
       <LinkButton
         Path='#contact'
         Text='Contact me'
-        Style='bg-portfolio-primary! hover:bg-portfolio-secondary! text-kv-white! border-portfolio-tertiary! hover:border-portfolio-accent!'
+        className='bg-portfolio-primary! hover:bg-portfolio-secondary! text-kv-white! border-portfolio-tertiary! hover:border-portfolio-accent!'
       />
     </div>
   </section>

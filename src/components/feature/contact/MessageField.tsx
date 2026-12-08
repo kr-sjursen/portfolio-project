@@ -12,21 +12,9 @@ export function MessageField({required, isPending}: Props) {
   const [value, setValue] = useState('');
   const maxLength = 2000;
 
-  useEffect(() => {
-    if (value.length <= maxLength) return;
-
-    const timer = setTimeout(() => {
-      setCountAnnouncement('Message must be 2000 characters or fewer.');
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, [value]);
-
   // TODO: Announce too short message error
-  // TODO: Wait with display and announcement of too short message until user stops typing
   // TODO: Make the error discoverable on refocus
   // TODO: Aria-invalid should also reflect other reported validation errors (too short, etc).
-  // TODO: Short-message errors appear immediately, consider validating on blur or submit instead.
   return (
     <fieldset
       disabled={isPending}
@@ -42,6 +30,13 @@ export function MessageField({required, isPending}: Props) {
         rows={4}
         minLength={10}
         value={value}
+        onBlur={() => {
+          if (value.length < 10) {
+            setCountAnnouncement('Message must be at least 10 characters.');
+          } else {
+            setCountAnnouncement('');
+          };
+        }}
         onChange={e => {
           const text = e.currentTarget.value;
           const previousLength = value.length;
@@ -78,7 +73,8 @@ export function MessageField({required, isPending}: Props) {
         </span>
         <span id='message-error' className='text-red-400'>
           {value.length > maxLength && 'Message must be 2000 characters or fewer.'}
-          {( value.length > 0 && value.length < 10) && 'Message must be at least 10 characters.'}
+          {/*( value.length > 0 && value.length < 10) && 'Message must be at least 10 characters.'*/}
+          {countAnnouncement}
         </span>
       </div>
     </fieldset>

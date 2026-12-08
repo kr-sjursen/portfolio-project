@@ -30,61 +30,92 @@ export function ContributionGrid({ weeks }: { weeks: Week[] }) {
 
   // TODO: Ensure that the grid can be navigated easily and is accessible
   // TODO: Deal with every day with contributions now having tabIndex={0}, which reintroduces potential lengthy keyboard navigation.
-  // TODO: The visual table columns represent weeks, while the actual HTML table rows represent weeks. This creates a mismatch between the visual and semantic structure.
   // TODO: Fix touch interactions being explicitly excluded from pointer-based tooltip activation.
-  // TODO: Move the overflow-x-auto from the table to the container div as a surrounding scroll container.
+  // TODO: Improve layout and fix cells not being 1:1 aspect ratio
   return (
-    <div className='relative order-1 mb-2'>
-      <table className='overflow-x-auto'>
+    <div className='relative order-1 mb-2 overflow-x-auto'>
+      <table
+        className='table-fixed border-separate border-spacing-1'
+        style={{ width: `calc(2rem + ${weeks.length}rem + 0.5rem)` }}
+      >
         <caption className='sr-only'>Contribution Graph</caption>
+        <colgroup>
+          <col style={{ width: '2rem' }} />
+          {weeks.map((_, index) => (
+            <col key={index} style={{ width: '0.75rem' }} />
+          ))}
+        </colgroup>
         <thead>
-          <tr
-            className='grid w-max gap-1'
-            style={{ gridTemplateColumns: `repeat(${weeks.length}, 0.75rem)` }}
-          >
-            {monthLabels.map(({ weekIndex, label }) => (
-              <th
-                key={weekIndex}
-                className='whitespace-nowrap text-left text-xs font-normal'
-                style={{ gridColumnStart: weekIndex + 1 }}
-              >
-                {label}
-              </th>
-            ))}
+          <tr>
+            <th scope='col'>
+              <span className='sr-only'>Weekday</span>
+            </th>
+            {weeks.map((week, weekIndex) => {
+              const first = week.contributionDays[0];
+              const last = week.contributionDays[week.contributionDays.length - 1];
+              const month = monthLabels.find(label => label.weekIndex === weekIndex);
+
+              return (
+                <th key={weekIndex} scope='col' className='relative h-4 p-0'>
+                  <span className='sr-only'>
+                    {first && last
+                      ? `Week: ${first.date} to ${last.date}`
+                      : `Week ${weekIndex + 1}`}
+                  </span>
+                  {month && (
+                    <span
+                      aria-hidden='true'
+                      className='absolute left-0 top-0 whitespace-nowrap text-xs font-normal'
+                    >
+                      {month.label}
+                    </span>
+                  )}
+                </th>
+              );
+            })}
           </tr>
         </thead>
-        <tbody className='flex w-max gap-1'>
-          {weeks.map((week, weekIndex) => (
-            <tr
-              key={week.contributionDays[0].date}
-              className='grid grid-rows-7 gap-1'
-            >
-              {week.contributionDays.map((day) => (
-                <td
-                  key={day.date}
-                  className='h-3 w-3 rounded-sm'
-                  style={{
-                    backgroundColor: day.color,
-                    gridRowStart: day.weekday + 1,
-                  }}
-                  aria-label={
-                    day.contributionCount === 0
-                      ? `No contributions on ${day.date}`
-                      : undefined
+        <tbody>
+          {['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+            .map((weekday, weekdayIndex) => (
+              <tr key={weekday}>
+                <th scope='row' className='p-0 text-left text-xs font-normal'>
+                  {weekday.slice(0, 3)}
+                  <span className='sr-only'>{weekday.slice(3)}</span>
+                </th>
+                {weeks.map((week, weekIndex) => {
+                  const day = week.contributionDays.find(
+                    day => day.weekday === weekdayIndex
+                  );
+
+                  if (!day) {
+                    return <td key={weekIndex} aria-label='No data' />;
                   }
-                >
-                  {day.contributionCount > 0 && (
-                    <ContributionTooltip
-                      date={day.date}
-                      count={day.contributionCount}
-                      color={day.color}
-                      alignRight={weekIndex >= weeks.length / 2}
-                    />
-                  )}
-                </td>
-              ))}
-            </tr>
-          ))}
+
+                  return (
+                    <td
+                      key={day.date}
+                      className='h-3 w-3 aspect-square rounded-sm p-0'
+                      style={{ backgroundColor: day.color }}
+                      aria-label={
+                        day.contributionCount === 0
+                          ? `No contributions on ${day.date}`
+                          : undefined
+                      }
+                    >
+                      {day.contributionCount > 0 && (
+                        <ContributionTooltip
+                          date={day.date}
+                          count={day.contributionCount}
+                          color={day.color}
+                          alignRight={weekIndex >= weeks.length / 2}
+                        />
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
         </tbody>
       </table>
     </div>

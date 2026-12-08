@@ -3,10 +3,11 @@
 import { useEffect, useState } from 'react';
 
 type Props = {
-  required: React.ReactNode
+  required: React.ReactNode,
+  isPending: boolean,
 }
 
-export function MessageField({required}: Props) {
+export function MessageField({required, isPending}: Props) {
   const [countAnnouncement, setCountAnnouncement] = useState('');
   const [value, setValue] = useState('');
   const maxLength = 2000;
@@ -27,7 +28,10 @@ export function MessageField({required}: Props) {
   // TODO: Aria-invalid should also reflect other reported validation errors (too short, etc).
   // TODO: Short-message errors appear immediately, consider validating on blur or submit instead.
   return (
-    <div className='flex flex-col gap-2'>
+    <fieldset
+      disabled={isPending}
+      className='flex flex-col gap-2'
+    >
       <label htmlFor='message'>Message{required}</label>
       <textarea
         id='message'
@@ -37,6 +41,7 @@ export function MessageField({required}: Props) {
         placeholder='Your message'
         rows={4}
         minLength={10}
+        value={value}
         onChange={e => {
           const text = e.currentTarget.value;
           const previousLength = value.length;
@@ -76,6 +81,6 @@ export function MessageField({required}: Props) {
           {( value.length > 0 && value.length < 10) && 'Message must be at least 10 characters.'}
         </span>
       </div>
-    </div>
+    </fieldset>
   )
 }

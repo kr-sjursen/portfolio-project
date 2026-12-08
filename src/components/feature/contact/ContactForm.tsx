@@ -1,8 +1,12 @@
-import Form from 'next/form'
+'use client';
+
+import Form from 'next/form';
 import { FaPen } from 'react-icons/fa';
 import { IoPerson, IoMailSharp } from 'react-icons/io5';
-import { LinkButton } from '@/components/buttons/LinkButtons'
-import { MessageField } from '@/components/feature/contact/MessageField'
+import { LinkButton } from '@/components/buttons/LinkButtons';
+import { MessageField } from '@/components/feature/contact/MessageField';
+import { useState, useActionState } from 'react';
+import { submitContact, type ContactState } from '@/app/actions/contact';
 
 const required = <span className='text-red-400 ml-1' aria-hidden='true'>*</span>;
 const data = [
@@ -30,40 +34,75 @@ const data = [
     icon: <FaPen />,
     required: true
   }
-];
+] as const;
 
-// TODO: Add a confirmation message after submit.
-// TODO: Add form validation feedback.
-// TODO: Test form fields with long input to ensure layout holds.
+type FieldId = (typeof data)[number]['id'];
+
+const emptyFields: Record<FieldId, string> = {
+  'full-name': '',
+  email: '',
+  subject: ''
+};
+
 // TODO: Implement spam protection.
-// TODO: Set up google cloud console to handle form submissions.
+// TODO: Add form validation feedback.
+// TODO: Ensure that all constraints are properly declared to the user.
+/**
+ * Contact form component.
+ * 
+ * Saves the input data if submission fails, so the user doesn't lose it.
+ * 
+ * Current contact form constraints:
+ * Full name field: required, max 100 chars.
+ * Email field: required, valid email, max 254 chars.
+ * Subject field: required, max 200 chars.
+ * Message field: required, 10-2000 chars.
+ */
 export function ContactForm() {
+  const [fields, setFields] = useState(emptyFields);
+  const [messageKey, setMessageKey] = useState(0);
+  const initialState: ContactState = { status: 'idle', message: ''};
+
+  const [state, formAction, isPending] = useActionState(
+    async (previousState: ContactState, formData: FormData): Promise<ContactState> => {
+      try {
+        const result = await submitContact(previousState, formData);
+
+        if (result.status === 'success') {
+          setFields(emptyFields);
+          setMessageKey(key => key + 1);
+        }
+
+        return result;
+      } catch {
+        console.error('Contact form request failed.');
+        return {
+          status: 'error',
+          message: 'Your message could not be sent. Please try again later.'
+        };
+      }
+    },
+    initialState
+  );
+
   return (
     <Form
-      action='/' // TODO: set correct endpoint
+      action={formAction}
       id='contact-form'
-      className='
-        flex flex-col wrap gap-x-2 gap-y-4 px-6 py-4 justify-center w-full
-        bg-portfolio-secondary
-        border border-portfolio-tertiary rounded-xl
-        text-sm
-      '
+      className='flex flex-col wrap gap-x-2 gap-y-4 px-6 py-4 justify-center w-full bg-portfolio-secondary border border-portfolio-tertiary rounded-xl text-sm'
       aria-labelledby='contact-form-title'
     >
       <h3
         id='contact-form-title'
-        className='
-          mx-auto mb-2 px-4 w-fit
-          text-xl text-center
-          border-b border-portfolio-accent
-        '
+        className='mx-auto mb-2 px-4 w-fit text-xl text-center border-b border-portfolio-accent'
       >
         Contact Me
       </h3>
       <div className='flex flex-col sm:flex-row flex-wrap gap-4'>
         {data.map(d => (
-          <div
+          <fieldset
             key={d.id}
+            disabled={isPending}
             className={`
               flex flex-col gap-1
               ${d.id === 'subject' ? 'sm:w-full' : 'sm:w-[calc(50%-0.5rem)]'}
@@ -87,23 +126,37 @@ export function ContactForm() {
                 name={d.id}
                 type={d.type}
                 placeholder={d.placeholder}
-                className='
-                  w-full py-1 my-1 rounded-xs
-                  focus:outline-1 focus:outline-offset-3
-                  focus:outline-portfolio-accent
-                '
+                className='w-full py-1 my-1 rounded-xs focus:outline-1 focus:outline-offset-3 focus:outline-portfolio-accent'
                 required={d.required}
+                value={fields[d.id]}
+                onChange={e => setFields(current => ({
+                  ...current,
+                  [d.id]: e.target.value,
+                }))}
               />
             </div>
-          </div>
+          </fieldset>
         ))}
       </div>
-      <MessageField required={required} />
-      <LinkButton
-        Text='Send'
-        Type='submit'
-        IsButton
+      <MessageField
+        key={messageKey}
+        required={required}
+        isPending={isPending}
       />
+      <fieldset disabled={isPending}>
+        <LinkButton
+          Text='Send'
+          Type='submit'
+          Style='w-full'
+          IsButton
+        />
+      </fieldset>
+      {state.status !== 'idle' && (
+        <p role={state.status === 'error' ? 'alert' : 'status'}>
+          {state.message}
+        </p>
+      )}
+      {isPending && <p role='status'>Sending...</p>}
     </Form>
   );
 }

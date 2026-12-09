@@ -54,19 +54,18 @@ export function ScrollToTop() {
         onClick={scrollToTop}
         title='Scroll to top'
         className='
-          flex flex-row justify-center items-center p-2
-          bg-portfolio-accent-dark
-          text-black text-base
-          border-2 border-portfolio-accent-dark
-          hover:bg-portfolio-accent
-          focus:bg-portfolio-accent
-          focus:outline-2 focus:outline-portfolio-accent-dark
-          focus:-outline-offset-2
-          rounded-full! w-14 h-14 sm:w-18 sm:h-18
+          group flex flex-row justify-center items-center p-2 w-14 h-14 sm:w-18 sm:h-18 text-black text-base bg-portfolio-accent-dark border-2
+          rounded-full! border-portfolio-accent-dark hover:bg-portfolio-accent
+          focus:bg-portfolio-accent focus:outline-2 -outline-offset-2
+          focus:outline-portfolio-accent-dark motion-safe:hover:scale-110
+          duration-300 ease-in-out transition-all
         '
       >
         <LuArrowUp
-          className='w-8 h-8'
+          className='
+            w-8 h-8 motion-safe:group-hover:scale-125 duration-300 ease-in-out
+            transition-all
+          '
           aria-hidden='true'
         />
       </button>

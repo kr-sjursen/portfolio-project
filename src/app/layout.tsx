@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Roboto, Roboto_Mono } from 'next/font/google';
 import '@/assets/global.css';
+import { Header } from '@/components/navigation/Header';
+import { Footer } from '@/components/navigation/Footer';
 import { ScreenSizeMarker } from '@/components/ScreenSizeMarker';
 import { ScrollToTop } from '@/components/navigation/ScrollToTop';
 
@@ -36,13 +38,6 @@ export const metadata: Metadata = {
   description: 'Portfolio website of Kristian Sjursen',
 };
 
-// Globals
-
-// Components
-import { Header } from '@/components/navigation/Header';
-import { Footer } from '@/components/navigation/Footer';
-
-// TODO: Ensure that there is more white space around sections
 /**
  * Notes:
  * - Avoid loading screens (obviously).

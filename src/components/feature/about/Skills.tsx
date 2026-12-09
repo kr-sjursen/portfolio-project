@@ -6,11 +6,7 @@ export function Skills() {
   return (
     <section
       id='technical-skills'
-      className='
-        flex flex-col gap-2 px-4 py-6
-        bg-portfolio-secondary
-        border border-portfolio-tertiary rounded-lg
-      '
+      className='flex flex-col gap-2 px-4 py-6'
       aria-labelledby='technical-skills-title'
     >
       <h3 id='technical-skills-title' className='mb-2'>

@@ -31,30 +31,34 @@ export function About() {
       <h2 id='about-title' className='text-center'>
         About Me
       </h2>
-      <p>
-        I enjoy figuring out how things work, and the internet has always been
-        an endless source of new things to learn about. The web has always
-        fascinated me, and as a kid that led to me downloading websites to see
-        if i could figure out how they were built, with mixed success at best.
-      </p>
-      <p>
-        While studying Digital Culture at the University of Bergen, I started to
-        learn more about coding and web development, which opened my eyes to
-        just how versatile the digital medium could be. In a way it felt magical.
-      </p>
-      <p>
-        Today, my primary focus is front-end development and web accessibility.
-        I particularly enjoy simplifying existing code, building reusable
-        components, and finding ways to make websites easier to use and
-        maintain.
-      </p>
-      <p>
-        I&apos;m continually expanding my technical knowledge, with the
-        long-term goal of becoming a well-rounded developer with a strong
-        understanding of accessibility.
-      </p>
-      <Education />
-      <Skills />
+      <div className='flex flex-col gap-4 w-[58%] mx-auto'>
+        <p>
+          I enjoy figuring out how things work, and the internet has always been
+          an endless source of new things to learn about. The web has always
+          fascinated me, and as a kid that led to me downloading websites to see
+          if i could figure out how they were built, with mixed success at best.
+        </p>
+        <p>
+          While studying Digital Culture at the University of Bergen, I started to
+          learn more about coding and web development, which opened my eyes to
+          just how versatile the digital medium could be. In a way it felt magical.
+        </p>
+        <p>
+          Today, my primary focus is front-end development and web accessibility.
+          I particularly enjoy simplifying existing code, building reusable
+          components, and finding ways to make websites easier to use and
+          maintain.
+        </p>
+        <p>
+          I&apos;m continually expanding my technical knowledge, with the
+          long-term goal of becoming a well-rounded developer with a strong
+          understanding of accessibility.
+        </p>
+      </div>
+      <div className='flex flex-row gap-4 *:w-[50%]'>
+        <Skills />
+        <Education />
+      </div>
       <Suspense fallback={<p>Loading GitHub contributions…</p>}>
         <GithubGraph />
       </Suspense>

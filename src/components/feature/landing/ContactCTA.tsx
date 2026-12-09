@@ -36,8 +36,8 @@ export function ContactCTA() {
   return (
     <>
       <div className='
-        flex flex-col gap-4 mb-2
-        text-center
+        flex flex-col gap-4 w-[65%] mx-auto
+        mb-2 text-center
       '>
         <h2 id='contact-title'>
           Let&apos;s Talk!
@@ -45,8 +45,6 @@ export function ContactCTA() {
         <p>
           I&apos;m interested in front-end development opportunities where I can
           contribute to building accessible and meaningful digital experiences.
-        </p>
-        <p>
           I particularly enjoy collaborative environments where curiosity,
           knowledge sharing, and continuous learning are encouraged.
         </p>

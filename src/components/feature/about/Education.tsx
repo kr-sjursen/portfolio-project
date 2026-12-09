@@ -2,11 +2,7 @@ export function Education() {
   return (
     <section
       id='education'
-      className='
-        flex flex-col gap-2 px-4 py-6
-        bg-portfolio-secondary
-        border border-portfolio-tertiary rounded-lg
-      '
+      className='flex flex-col gap-2 px-4 py-6'
       aria-labelledby='education-title'
     >
       <h3 id='education-title' className='mb-2'>

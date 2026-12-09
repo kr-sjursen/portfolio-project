@@ -2,7 +2,6 @@ import { projects } from '@/util/projects';
 import { ProjectCard } from '@/components/cards/ProjectCard';
 import { LinkButton } from '@/components/buttons/LinkButtons';
 import { FaGithub } from 'react-icons/fa';
-import { LayoutCard } from '@/components/cards/LayoutCard';
 
 export function FeaturedProjects() {
   /**
@@ -12,8 +11,8 @@ export function FeaturedProjects() {
    * - Start with a few well-presented projects rather than many
    */
   return (
-    <LayoutCard id='projects' labelledby='featured-projects-title'>
-      <h2 id='featured-projects-title' className='text-center'>
+    <>
+      <h2 id='projects-title' className='text-center'>
         Featured Projects
       </h2>
       <p className='text-center mb-2'>Some projects i have worked on.</p>
@@ -62,6 +61,6 @@ export function FeaturedProjects() {
           IsExternal
         />
       </div>
-    </LayoutCard>
+    </>
   )
 }

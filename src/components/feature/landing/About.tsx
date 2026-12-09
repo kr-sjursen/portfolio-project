@@ -1,6 +1,5 @@
 import { Education } from '@/components/feature/about/Education';
 import { Skills } from '@/components/feature/about/Skills';
-import { LayoutCard } from '@/components/cards/LayoutCard';
 import { GithubGraph } from '@/components/feature/projects/GithubGraph';
 import { Suspense } from 'react';
 
@@ -28,8 +27,7 @@ export function About() {
    */
   // TODO: Refine this!
   return (
-    <LayoutCard id='about' labelledby='about-title'>
-
+    <>
       <h2 id='about-title' className='text-center'>
         About Me
       </h2>
@@ -60,6 +58,6 @@ export function About() {
       <Suspense fallback={<p>Loading GitHub contributions…</p>}>
         <GithubGraph />
       </Suspense>
-    </LayoutCard>
+    </>
   )
 }

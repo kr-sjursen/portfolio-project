@@ -1,5 +1,3 @@
-import { LayoutCard } from '@/components/cards/LayoutCard';
-
 export function Accessibility() {
   /**
    * Notes:
@@ -10,7 +8,7 @@ export function Accessibility() {
    */
   // TODO: Refine this!
   return (
-    <LayoutCard id='accessibility' labelledby='accessibility-title'>
+    <>
       <div className='flex flex-col gap-2'>
         <h2 id='accessibility-title' className='text-center'>
           Why accessibility?
@@ -91,6 +89,6 @@ export function Accessibility() {
         <p>It helps with usability too.</p>
         <p>It benefits everyone, but it shouldn&apos;t have to be that way for it to be important. If i can improve the experience for even just one person, it&apos;s worth it.</p>
       </section>
-    </LayoutCard>
+    </>
   )
 }

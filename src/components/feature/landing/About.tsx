@@ -1,5 +1,8 @@
 import { Education } from '@/components/feature/about/Education';
 import { Skills } from '@/components/feature/about/Skills';
+import { LayoutCard } from '@/components/cards/LayoutCard';
+import { GithubGraph } from '@/components/feature/projects/GithubGraph';
+import { Suspense } from 'react';
 
 export function About() {
   /**
@@ -25,14 +28,7 @@ export function About() {
    */
   // TODO: Refine this!
   return (
-    <section
-      id='about'
-      className='
-        flex flex-col gap-2 max-w-300
-        mx-auto mb-8 px-8 py-6
-      '
-      aria-labelledby='about-title'
-    >
+    <LayoutCard id='about' labelledby='about-title'>
 
       <h2 id='about-title' className='text-center'>
         About Me
@@ -61,6 +57,9 @@ export function About() {
       </p>
       <Education />
       <Skills />
-    </section>
+      <Suspense fallback={<p>Loading GitHub contributions…</p>}>
+        <GithubGraph />
+      </Suspense>
+    </LayoutCard>
   )
 }

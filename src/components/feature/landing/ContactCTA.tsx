@@ -1,6 +1,7 @@
 import { ContactForm } from '@/components/feature/contact/ContactForm';
 import { ContactCard } from '@/components/feature/contact/ContactCard';
 import { contact } from '@/util/data';
+import { LayoutCard } from '@/components/cards/LayoutCard';
 
 const contactInfo = [
   {
@@ -34,14 +35,7 @@ const contactInfo = [
 export function ContactCTA() {
   // TODO: Fix cards changing size on message length or error display.
   return (
-    <section
-      id='contact'
-      className='
-        flex flex-col gap-6 max-w-300
-        mx-auto mb-8 px-10 py-8
-      '
-      aria-labelledby='contact-title'
-    >
+    <LayoutCard id='contact' labelledby='contact-title'>
       <div className='
         flex flex-col gap-4 mb-2
         text-center
@@ -74,6 +68,6 @@ export function ContactCTA() {
         </ul>
         <ContactForm />
       </div>
-    </section>
+    </LayoutCard>
   )
 }

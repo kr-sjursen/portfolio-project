@@ -125,7 +125,7 @@ export function Header() {
             >
               <Link
                 href={href}
-                className='group-hover:underline group-hover:underline-offset-2 group-hover:decoration-portfolio-accent py-1 px-2'
+                className='group-hover:underline group-hover:underline-offset-3 group-hover:decoration-portfolio-accent py-1 px-2'
                 aria-label={`Go to ${label} section`}
                 onClick={(event) => {
                   if (

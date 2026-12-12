@@ -26,6 +26,7 @@ export function ContactCard({ Contact, Type, Subtitle }: ContactCardProps) {
         group relative flex flex-row items-center gap-2 px-6 py-4
         bg-portfolio-secondary
         border border-portfolio-tertiary rounded-lg
+        hover:border-portfolio-accent
       '
       aria-labelledby={`contact-${Type}`}
     >

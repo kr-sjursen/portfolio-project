@@ -31,7 +31,7 @@ type GitHubResponse = {
   errors?: { message: string }[];
 };
 
-const WEEKS_TO_SHOW = 24;
+const WEEKS_TO_SHOW = 52;
 
 const query = `
   query Contributions($login: String!) {
@@ -80,7 +80,7 @@ async function Streak({ days }: { days: ContributionDay[] }) {
   return (
     <p
       className='
-        flex w-fit px-4 py-2 pr-6
+        flex w-full px-4 py-2 pr-6
         bg-portfolio-secondary border border-portfolio-tertiary rounded-lg
       '
       title='Current streak'
@@ -159,9 +159,9 @@ export async function GithubGraph() {
     <section
       id='github-contributions'
       className='
-        flex flex-col mx-auto w-max mb-8 px-6 py-4
-        bg-portfolio-primary
-        border border-portfolio-tertiary rounded-lg
+        flex flex-col w-full pt-4 pb-6
+        bg-surface
+        border border-muted
       '
       aria-labelledby='github-contributions-title'
     >
@@ -171,6 +171,7 @@ export async function GithubGraph() {
       >
         GitHub Activity
       </h2>
+      {/*
       <p className='order-2'>{calendar.totalContributions} contributions in the past year</p>
       <p className='order-3'>{activeDays} active days in the past year</p>
       <div className='order-4'>
@@ -178,6 +179,7 @@ export async function GithubGraph() {
           <Streak days={days} />
         </Suspense>
       </div>
+      */}
 
       <ContributionGrid weeks={calendar.weeks.slice(-WEEKS_TO_SHOW)} />
     </section>

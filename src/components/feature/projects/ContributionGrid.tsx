@@ -32,10 +32,15 @@ export function ContributionGrid({ weeks }: { weeks: Week[] }) {
   // TODO: Deal with every day with contributions now having tabIndex={0}, which reintroduces potential lengthy keyboard navigation.
   // TODO: Fix touch interactions being explicitly excluded from pointer-based tooltip activation.
   // TODO: Improve layout and fix cells not being 1:1 aspect ratio
+  // TODO: Consider hiding the day labels.
   return (
-    <div className='relative order-1 mb-2 overflow-x-auto'>
+    <div className='
+      relative flex justify-center order-1 overflow-x-auto
+    '>
       <table
-        className='table-fixed border-separate border-spacing-1'
+        className='
+          table-fixed border-separate border-spacing-1
+        '
         style={{ width: `calc(2rem + ${weeks.length}rem + 0.5rem)` }}
       >
         <caption className='sr-only'>Contribution Graph</caption>

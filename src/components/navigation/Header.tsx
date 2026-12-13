@@ -64,9 +64,15 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className='flex flex-row w-full top-0 px-4 sm:pr-8 bg-portfolio-primary text-kv-white text-lg shadow-md shadow-portfolio-primary/50 sticky z-98 border-b border-portfolio-tertiary'>
+    <header className='
+      flex flex-row w-full top-0 px-8 sm:pr-8 bg-base
+      text-kv-white text-lg z-98
+    '>
       <SkipLink />
-      <nav className='flex grow flex-wrap items-center gap-2 my-1 sm:my-3 sm:flex-nowrap'>
+      <nav className='
+        flex grow flex-wrap items-center py-2 border-b border-muted gap-2 my-1
+        sm:my-3 sm:flex-nowrap
+      '>
         <div className='group flex flex-row gap-2 *:rounded-xs *:focus:outline-1 *:focus:outline-offset-3 *:focus:outline-portfolio-accent'>
           <Link
             href='/'
@@ -106,7 +112,7 @@ export function Header() {
           id='primary-navigation'
           className={`
             absolute left-0 top-full w-full flex-col gap-0 justify-end text-center
-            bg-portfolio-primary
+            bg-base
             border-y border-portfolio-tertiary sm:border-none
             sm:static sm:flex sm:w-auto sm:grow sm:flex-row sm:gap-6
             ${menuOpen ? 'flex' : 'hidden'}

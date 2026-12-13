@@ -4,6 +4,12 @@
   --kv-black: #0b1215;
   --kv-white: #fcfcfc;
 
+  --base: #141112;
+  --surface: #211A1B;
+  --text:#F7F1EF;
+  --muted: #BCAFB0;
+  --accent: #F47761;
+
   --portfolio-primary: #333;
   --portfolio-secondary: #1d1d1d;
   --portfolio-tertiary: #555;
@@ -15,6 +21,12 @@
 @theme {
   --color-kv-black: #0b1215;
   --color-kv-white: #fcfcfc;
+
+  --color-base: var(--base);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
 
   --color-portfolio-primary: var(--portfolio-primary);
   --color-portfolio-secondary: var(--portfolio-secondary);
@@ -32,21 +44,4 @@ body {
   min-height: 100svh;
   display: flex;
   flex-flow: column nowrap;
-}
-
-h1 {
-  font-size: 2.25rem;
-  line-height: calc(2.5 / 2.25);
-}
-h2 {
-  font-size: 1.875rem;
-  line-height: calc(2.25 / 1.875);
-}
-h3 {
-  font-size: 1.5rem;
-  line-height: calc(2 / 1.5);
-}
-h4 {
-  font-size: 1.25rem;
-  line-height: calc(1.75 / 1.25);
 }

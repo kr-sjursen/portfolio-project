@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang='en'
       className={`${roboto.className} ${robotoMono.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className='min-h-full flex flex-col bg-portfolio-secondary'>
+      <body className='min-h-full flex flex-col bg-base'>
         <Header />
         {children}
         {isDev && <ScreenSizeMarker />}

@@ -34,14 +34,28 @@ const contactInfo = [
 export function ContactCTA() {
   // TODO: Fix cards changing size on message length or error display.
   return (
-    <>
+    <section
+      id='contact'
+      aria-labelledby='contact-title'
+      className='flex flex-col gap-10 mx-8 px-6 pt-16 pb-20 justify-between'
+    >
       <div className='
-        flex flex-col gap-4 w-[65%] mx-auto
-        mb-2 text-center
+        flex flex-col gap-4 max-w-prose mb-2
       '>
-        <h2 id='contact-title'>
-          Let&apos;s Talk!
-        </h2>
+        <div className='
+          flex flex-col gap-4 w-full
+          row-span-2
+        '>
+          <h2 id='contact-title' className='text-3xl'>
+            Let&apos;s Talk!
+          </h2>
+          <p className='
+            order-first text-md font-mono text-lg
+            text-portfolio-accent *:hover:text-portfolio-accent-light
+          '>
+            <span aria-hidden='true'>04 / </span>Contact
+          </p>
+        </div>
         <p>
           I&apos;m interested in front-end development opportunities where I can
           contribute to building accessible and meaningful digital experiences.
@@ -65,6 +79,6 @@ export function ContactCTA() {
         </ul>
         <ContactForm />
       </div>
-    </>
+    </section>
   )
 }

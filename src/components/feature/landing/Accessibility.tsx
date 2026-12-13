@@ -8,12 +8,37 @@ export function Accessibility() {
    */
   // TODO: Refine this!
   return (
-    <>
+    <section
+      id='accessibility'
+      aria-labelledby='accessibility-title'
+      className='
+        flex flex-col gap-10 px-14 pt-16 pb-20 justify-between
+        bg-surface
+      '
+    >
       <div className='flex flex-col gap-2'>
-        <h2 id='accessibility-title' className='text-center'>
-          Why accessibility?
-        </h2>
-        <div className='flex flex-col gap-4 w-[58%] mx-auto'>
+        <div className='
+          flex flex-col gap-4 w-full
+          row-span-2
+        '>
+          <h2
+            id='accessibility-title'
+            className='
+              flex flex-col
+              text-5xl
+            '
+          >
+            <span>Keep it simple.</span>
+            <span>Make it accessible.</span>
+          </h2>
+          <p className='
+            order-first text-md font-mono text-lg
+            text-portfolio-accent *:hover:text-portfolio-accent-light
+          '>
+            <span aria-hidden='true'>02 / </span>Accessibility
+          </p>
+        </div>
+        <div className='flex flex-col gap-4 max-w-prose'>
           <p>
             Accessibility has been a recurring theme throughout my life. Through
             personal experiences and the experiences of people around me,
@@ -45,10 +70,10 @@ export function Accessibility() {
         id='accessibility-simple'
         aria-labelledby='accessibility-simple-title'
       >
-        <h3 id='accessibility-simple-title' className='text-center'>
+        <h3 id='accessibility-simple-title' className='text-2xl'>
           Keep it simple. Make it accessible
         </h3>
-        <div className='flex flex-col gap-4 w-[58%] mx-auto'>
+        <div className='flex flex-col gap-4 max-w-prose'>
           <p>
             One of my favourite parts of development is what I&apos;ve come to
             call &quot;squashing divs&quot; - revisiting existing code,
@@ -68,6 +93,6 @@ export function Accessibility() {
           </p>
         </div>
       </section>
-    </>
+    </section>
   )
 }

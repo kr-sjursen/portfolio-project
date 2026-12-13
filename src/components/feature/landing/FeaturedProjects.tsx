@@ -11,11 +11,34 @@ export function FeaturedProjects() {
    * - Start with a few well-presented projects rather than many
    */
   return (
-    <>
-      <h2 id='projects-title' className='text-center'>
-        Featured Projects
-      </h2>
-      <p className='text-center mb-2'>Some projects i have worked on.</p>
+    <section
+      id='projects'
+      aria-labelledby='projects-title'
+      className='
+        flex flex-col gap-10 mx-8 px-6 pt-16 pb-20 justify-between
+        border-b border-muted
+      '
+    >
+      <div className='
+        flex flex-col gap-4 w-full
+        row-span-2
+      '>
+        <h2
+          id='projects-title'
+          className='
+            flex flex-col
+            text-5xl
+          '
+        >
+          Featured Projects
+        </h2>
+        <p className='
+          order-first text-md font-mono text-lg
+          text-portfolio-accent *:hover:text-portfolio-accent-light
+        '>
+          <span aria-hidden='true'>03 / </span>Selected work
+        </p>
+      </div>
         {projects.length === 0 && (
           <section
             id='no-projects'
@@ -61,6 +84,6 @@ export function FeaturedProjects() {
           IsExternal
         />
       </div>
-    </>
+    </section>
   )
 }

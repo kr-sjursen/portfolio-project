@@ -1,3 +1,6 @@
+import { Suspense } from 'react';
+import { GithubGraph } from '@/components/feature/projects/GithubGraph';
+
 export function Skills() {
 
   // TODO: Add more skills.
@@ -6,13 +9,13 @@ export function Skills() {
   return (
     <section
       id='technical-skills'
-      className='flex flex-col gap-2 px-4 py-6'
+      className=''
       aria-labelledby='technical-skills-title'
     >
-      <h3 id='technical-skills-title' className='mb-2'>
-        What I do
+      <h3 id='technical-skills-title' className='text-3xl'>
+        My toolkit
       </h3>
-      <ul className='flex flex-col gap-2'>
+      <ul className=''>
         <li>
           <h4>Accessibility</h4>
           <p>
@@ -37,6 +40,9 @@ export function Skills() {
           <p>Version control and development tools.</p>
         </li>
       </ul>
+      <Suspense fallback={<p>Loading GitHub contributions…</p>}>
+        <GithubGraph />
+      </Suspense>
     </section>
   );
 }

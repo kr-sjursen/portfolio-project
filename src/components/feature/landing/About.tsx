@@ -1,7 +1,5 @@
 import { Education } from '@/components/feature/about/Education';
 import { Skills } from '@/components/feature/about/Skills';
-import { GithubGraph } from '@/components/feature/projects/GithubGraph';
-import { Suspense } from 'react';
 
 export function About() {
   /**
@@ -27,11 +25,43 @@ export function About() {
    */
   // TODO: Refine this!
   return (
-    <>
-      <h2 id='about-title' className='text-center'>
-        About Me
-      </h2>
-      <div className='flex flex-col gap-4 w-[58%] mx-auto'>
+    <section
+      id='about'
+      aria-labelledby='about-title'
+      className='
+        grid grid-flow-row grid-cols-3
+        gap-x-6 gap-y-8 mx-8 px-6 pt-16 pb-20
+      '
+    >
+      <div className='
+        flex flex-col gap-4 w-full
+        row-span-2
+      '>
+        <h2
+          id='about-title'
+          className='
+            flex flex-col
+            text-5xl
+          '
+        >
+          <span>Curiosity.</span>
+          <span>Creativity.</span>
+          <span>Code.</span>
+        </h2>
+        <p className='
+          order-first text-md font-mono text-lg
+          text-portfolio-accent *:hover:text-portfolio-accent-light
+        '>
+          <span aria-hidden='true'>01 / </span>About
+        </p>
+      </div>
+      <div
+        // TODO: Add something visual here to break text
+        className='
+          col-span-2 w-full
+          flex flex-col gap-4
+        '
+      >
         <p>
           I enjoy figuring out how things work, and the internet has always been
           an endless source of new things to learn about. The web has always
@@ -55,13 +85,15 @@ export function About() {
           understanding of accessibility.
         </p>
       </div>
-      <div className='flex flex-row gap-4 *:w-[50%]'>
-        <Skills />
+      <div className='
+        col-span-2 row-span-1
+        flex flex-col
+      '>
         <Education />
       </div>
-      <Suspense fallback={<p>Loading GitHub contributions…</p>}>
-        <GithubGraph />
-      </Suspense>
-    </>
+      <div className='col-span-3'>
+        <Skills />
+      </div>
+    </section>
   )
 }

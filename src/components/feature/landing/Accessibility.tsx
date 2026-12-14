@@ -1,3 +1,5 @@
+import { HeadingSubheading } from '@/components/layout/HeadingSubheading';
+
 export function Accessibility() {
   /**
    * Notes:
@@ -17,27 +19,17 @@ export function Accessibility() {
       '
     >
       <div className='flex flex-col gap-2'>
-        <div className='
-          flex flex-col gap-4 w-full
-          row-span-2
-        '>
-          <h2
-            id='accessibility-title'
-            className='
-              flex flex-col
-              text-5xl
-            '
-          >
-            <span>Keep it simple.</span>
-            <span>Make it accessible.</span>
-          </h2>
-          <p className='
-            order-first text-md font-mono text-lg
-            text-portfolio-accent *:hover:text-portfolio-accent-light
-          '>
-            <span aria-hidden='true'>02 / </span>Accessibility
-          </p>
-        </div>
+        <HeadingSubheading
+          title={
+            <>
+              <span>Keep it simple.</span>
+              <span>Make it accessible.</span>
+            </>
+          }
+          subtitle='Accessibility'
+          number={2}
+          id='accessibility-title'
+        />
         <div className='flex flex-col gap-4 max-w-prose'>
           <p>
             Accessibility has been a recurring theme throughout my life. Through

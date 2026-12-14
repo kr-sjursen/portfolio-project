@@ -1,5 +1,6 @@
 import { Education } from '@/components/feature/about/Education';
 import { Skills } from '@/components/feature/about/Skills';
+import { HeadingSubheading } from '@/components/layout/HeadingSubheading';
 
 export function About() {
   /**
@@ -33,28 +34,19 @@ export function About() {
         gap-x-6 gap-y-8 mx-8 px-6 pt-16 pb-20
       '
     >
-      <div className='
-        flex flex-col gap-4 w-full
-        row-span-2
-      '>
-        <h2
-          id='about-title'
-          className='
-            flex flex-col
-            text-5xl
-          '
-        >
-          <span>Curiosity.</span>
-          <span>Creativity.</span>
-          <span>Code.</span>
-        </h2>
-        <p className='
-          order-first text-md font-mono text-lg
-          text-portfolio-accent *:hover:text-portfolio-accent-light
-        '>
-          <span aria-hidden='true'>01 / </span>About
-        </p>
-      </div>
+      <HeadingSubheading
+        title={
+          <>
+            <span>Curiosity.</span>
+            <span>Creativity.</span>
+            <span>Code.</span>
+          </>
+        }
+        subtitle='About'
+        number={1}
+        id='about-title'
+        className='row-span-2'
+      />
       <div
         // TODO: Add something visual here to break text
         className='

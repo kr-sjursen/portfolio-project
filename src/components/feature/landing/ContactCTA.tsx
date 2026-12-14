@@ -1,3 +1,4 @@
+import { HeadingSubheading } from '@/components/layout/HeadingSubheading';
 import { ContactForm } from '@/components/feature/contact/ContactForm';
 import { ContactCard } from '@/components/feature/contact/ContactCard';
 import { contact } from '@/util/data';
@@ -42,20 +43,12 @@ export function ContactCTA() {
       <div className='
         flex flex-col gap-4 max-w-prose mb-2
       '>
-        <div className='
-          flex flex-col gap-4 w-full
-          row-span-2
-        '>
-          <h2 id='contact-title' className='text-3xl'>
-            Let&apos;s Talk!
-          </h2>
-          <p className='
-            order-first text-md font-mono text-lg
-            text-portfolio-accent *:hover:text-portfolio-accent-light
-          '>
-            <span aria-hidden='true'>04 / </span>Contact
-          </p>
-        </div>
+        <HeadingSubheading
+          title="Let's talk!"
+          subtitle='Contact'
+          number={4}
+          id='contact-title'
+        />
         <p>
           I&apos;m interested in front-end development opportunities where I can
           contribute to building accessible and meaningful digital experiences.

@@ -65,12 +65,13 @@ export function Header() {
 
   return (
     <header className='
-      flex flex-row w-full top-0 px-8 sm:pr-8 bg-base
-      text-kv-white text-lg z-98
+      flex flex-row w-full top-0 px-8 sm:pr-8 bg-base border-b border-muted
+      shadow-sm
+      text-kv-white text-lg sticky z-98
     '>
       <SkipLink />
       <nav className='
-        flex grow flex-wrap items-center py-2 border-b border-muted gap-2 my-1
+        flex grow flex-wrap items-center px-6 py-2 gap-2 my-1
         sm:my-3 sm:flex-nowrap
       '>
         <div className='group flex flex-row gap-2 *:rounded-xs *:focus:outline-1 *:focus:outline-offset-3 *:focus:outline-portfolio-accent'>

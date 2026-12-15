@@ -102,12 +102,12 @@ export function ContactForm() {
     <Form
       action={formAction}
       id='contact-form'
-      className='flex flex-col wrap gap-x-2 gap-y-4 px-6 py-4 justify-center w-full bg-portfolio-secondary border border-portfolio-tertiary rounded-xl text-sm'
+      className='flex flex-col wrap gap-x-2 gap-y-4 px-6 py-4 justify-center w-full bg-surface border border-muted rounded-xl text-sm'
       aria-labelledby='contact-form-title'
     >
       <h3
         id='contact-form-title'
-        className='mx-auto mb-2 px-4 w-fit text-center border-b border-portfolio-accent'
+        className='mx-auto mb-2 px-4 w-fit text-center border-b border-accent'
       >
         Contact Me
       </h3>
@@ -127,9 +127,9 @@ export function ContactForm() {
             >
               {d.label}{d.required ? required : ''}
             </label>
-            <div className='group flex flex-row gap-3 w-full px-1 items-center border border-portfolio-tertiary rounded-md bg-portfolio-primary'>
+            <div className='group flex flex-row gap-3 w-full px-1 items-center border border-muted rounded-md bg-base'>
               <span
-                className='ml-1 group-focus-within:text-portfolio-accent'
+                className='ml-1 group-focus-within:text-accent'
                 aria-hidden='true'
               >
                 {d.icon}
@@ -159,7 +159,7 @@ export function ContactForm() {
                   setFields(current => ({ ...current, [d.id]: input.value }));
                   setErrors(current => ({ ...current, [d.id]: '' }));
                 }}
-                className='w-full py-1 my-1 rounded-xs focus:outline-1 focus:outline-offset-3 focus:outline-portfolio-accent'
+                className='w-full py-1 my-1 rounded-xs focus:outline-1 focus:outline-offset-3 focus:outline-accent'
               />
             </div>
             <span id={`${d.id}-error`} className='text-red-400' aria-live='polite'>

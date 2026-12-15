@@ -27,8 +27,8 @@ export function ProjectCard({
       id={id}
       className='
         flex flex-col gap-2 w-full pb-4
-        bg-portfolio-secondary
-        border border-portfolio-tertiary rounded-lg
+        bg-surface
+        border border-muted rounded-lg
       '
     >
       <div className='flex flex-col gap-2 w-full grow px-4'>
@@ -40,9 +40,9 @@ export function ProjectCard({
               <li
                 key={t}
                 className='
-                  bg-portfolio-tertiary px-2 py-1 rounded
-                  text-sm
-                  hover:bg-portfolio-accent hover:text-kv-black
+                  bg-muted px-2 py-1 rounded
+                  text-sm text-kv-black
+                  hover:bg-accent-light hover:text-kv-black
                 '
               >
                 {t}
@@ -64,7 +64,7 @@ export function ProjectCard({
       <div className='
         flex justify-center content-center order-first
         aspect-3/2 w-full max-h-65 mb-2
-        bg-portfolio-primary rounded-t-lg
+        bg-muted rounded-t-lg
       '>
         {ImageSrc ?
           <Image
@@ -74,7 +74,7 @@ export function ProjectCard({
             height={200}
           />
         :
-          <p className='self-center'>No image</p>
+          <p className='self-center text-kv-black'>No image</p>
         }
       </div>
     </li>

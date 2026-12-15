@@ -77,15 +77,16 @@ export function Header() {
         flex grow flex-wrap items-center px-6 py-2 gap-2 my-1
         sm:my-3 sm:flex-nowrap
       '>
-        <div className='group flex flex-row gap-2 *:rounded-xs *:focus:outline-1 *:focus:outline-offset-3 *:focus:outline-portfolio-accent'>
+        <div className='group flex flex-row gap-2 *:rounded-xs *:focus:outline-1 *:focus:outline-offset-3 *:focus:outline-accent'>
           <Link
             href='/'
             onClick={() => setMenuOpen(false)}
-            className='group flex flex-row-reverse gap-2 *:rounded-xs *:focus:outline-1 *:focus:outline-offset-3 *:focus:outline-portfolio-accent hover:underline hover:underline-offset-3 hover:decoration-portfolio-accent'
+            aria-label='Home'
+            className='group flex flex-row-reverse gap-2 *:rounded-xs *:focus:outline-1 *:focus:outline-offset-3 *:focus:outline-accent hover:underline hover:underline-offset-3 hover:decoration-accent'
           >
             My Portfolio
             <Logo
-              className='group-hover:text-portfolio-accent!'
+              className='group-hover:text-accent!'
               hasLink={false}
             />
           </Link>
@@ -99,7 +100,7 @@ export function Header() {
           aria-expanded={menuOpen}
           aria-controls='primary-navigation'
           onClick={() => setMenuOpen((open) => !open)}
-          className='ml-auto flex h-11 w-11 items-center justify-center sm:hidden hover:text-portfolio-accent rounded-xs focus:outline-1 focus:outline-offset-3 focus:outline-portfolio-accent'
+          className='ml-auto flex h-11 w-11 items-center justify-center sm:hidden hover:text-accent rounded-xs focus:outline-1 focus:outline-offset-3 focus:outline-accent'
         >
           {menuOpen
             ? <LuX
@@ -119,7 +120,7 @@ export function Header() {
           className={`
             absolute left-0 top-full w-full flex-col gap-0 justify-end text-center
             bg-base
-            border-y border-portfolio-tertiary sm:border-none
+            border-y border-accent sm:border-none
             sm:static sm:flex sm:w-auto sm:grow sm:flex-row sm:gap-6
             ${menuOpen ? 'flex' : 'hidden'}
           `}
@@ -129,15 +130,15 @@ export function Header() {
               key={href}
               className={`
                 group px-4 py-2
-                not-first:border-t border-portfolio-tertiary
-                hover:bg-portfolio-tertiary sm:hover:bg-transparent
-                sm:border-none sm:p-0 *:rounded-xs *:focus:outline-1 *:focus:outline-offset-3 *:focus:outline-portfolio-accent
+                not-first:border-t border-accent
+                hover:bg-accent sm:hover:bg-transparent
+                sm:border-none sm:p-0 *:rounded-xs *:focus:outline-1 *:focus:outline-offset-3 *:focus:outline-accent
                 ${href === '/' ? 'sm:grow' : ''}
               `}
             >
               <Link
                 href={href}
-                className='group-hover:underline group-hover:underline-offset-3 group-hover:decoration-portfolio-accent py-1 px-2'
+                className='group-hover:underline group-hover:underline-offset-3 group-hover:decoration-accent py-1 px-2'
                 aria-label={`Go to ${label} section`}
                 onClick={(event) => {
                   if (

@@ -23,7 +23,7 @@ export function HeadingSubheading({id, title, subtitle, number, className}: Prop
       </h2>
       <p className='
         order-first text-md font-mono text-lg
-        text-portfolio-accent *:hover:text-portfolio-accent-light
+        text-accent hover:text-accent-light
       '>
         <span aria-hidden='true'>0{number} / </span>{subtitle}
     </p>

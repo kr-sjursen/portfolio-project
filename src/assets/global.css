@@ -4,11 +4,12 @@
   --kv-black: #0b1215;
   --kv-white: #fcfcfc;
 
-  --base: #141112;
-  --surface: #211A1B;
-  --text:#F7F1EF;
-  --muted: #BCAFB0;
-  --accent: #F47761;
+  --base: #121110;
+  --surface: #1D1B19;
+  --text:#F5F1EB;
+  --muted: #B7AEA5;
+  --accent: #F29A50;
+  --accent-light: #f5b07a;
 
   --portfolio-primary: #333;
   --portfolio-secondary: #1d1d1d;
@@ -27,6 +28,8 @@
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  
 
   --color-portfolio-primary: var(--portfolio-primary);
   --color-portfolio-secondary: var(--portfolio-secondary);

@@ -30,12 +30,12 @@ export function LinkButton(props: LinkProps | ButtonProps) {
   const style = `
     flex flex-row gap-1 justify-center items-center
     px-4 py-2 rounded-lg
-    bg-portfolio-accent-dark
+    bg-accent
     text-black text-base
-    border border-portfolio-primary
-    hover:bg-portfolio-accent
-    focus:bg-portfolio-accent
-    focus:outline-2 focus:outline-portfolio-accent-dark
+    border border-base
+    hover:bg-accent-light
+    focus:bg-accent-light
+    focus:outline-2 focus:outline-accent
     focus:-outline-offset-2
     ${className ?? ''}
   `;

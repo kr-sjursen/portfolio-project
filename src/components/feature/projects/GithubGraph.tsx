@@ -81,7 +81,7 @@ async function Streak({ days }: { days: ContributionDay[] }) {
     <p
       className='
         flex w-full px-4 py-2 pr-6
-        bg-portfolio-secondary border border-portfolio-tertiary rounded-lg
+        bg-surface border border-muted rounded-lg
       '
       title='Current streak'
     >

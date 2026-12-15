@@ -21,8 +21,8 @@ export function Accessibility() {
     >
       <div
         className='
-          block row-span-2 min-h-50 h-full w-2
-          bg-portfolio-accent rounded-l-full
+          block row-span-2 min-h-50 h-full w-2 mr-4
+          bg-accent rounded-l-full
         '
         aria-hidden='true'
       />

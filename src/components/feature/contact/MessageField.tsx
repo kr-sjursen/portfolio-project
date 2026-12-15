@@ -58,7 +58,7 @@ export function MessageField({required, isPending}: Props) {
             setCountAnnouncement(`${maxLength - length} characters left.`);
           }
         }}
-        className='w-full min-h-24 px-4 p-2 field-sizing-content bg-portfolio-primary text-kv-white border border-portfolio-tertiary rounded-md focus:outline-1 focus:outline-portfolio-accent'
+        className='w-full min-h-24 px-4 p-2 field-sizing-content bg-base text-kv-white border border-muted rounded-md focus:outline-1 focus:outline-accent'
         required
       />
       <div className='flex flex-wrap items-center justify-between gap-2 text-sm'>

@@ -24,21 +24,21 @@ export function ThemeSelect() {
     <div>
       <button
         id='themeSelect'
-        className='relative group w-full hover:underline hover:decoration-portfolio-accent'
+        className='relative group w-full hover:underline hover:decoration-accent'
         type='button'
         aria-expanded={menuOpen}
         aria-controls='theme-menu'
         onClick={() => setMenuOpen(!menuOpen)}
       >
         Theme
-        <BsCaretDownFill className='inline ml-1.5 group-hover:text-portfolio-accent' />
+        <BsCaretDownFill className='inline ml-1.5 group-hover:text-accent' />
       </button>
       <ul
         id='theme-menu'
         className={`
           absolute top-full right-0 z-60 flex flex-col gap-2 py-2 min-w-25
-          border-t border-portfolio-accent
-          bg-portfolio-primary shadow-md shadow-portfolio-primary/20
+          border-t border-accent
+          bg-base shadow-md shadow-base/20
           text-kv-white text-lg
           ${menuOpen ? '' : 'hidden'}
         `}
@@ -53,7 +53,7 @@ export function ThemeSelect() {
               data-theme={theme}
               aria-pressed='false'
               aria-label={`Set ${theme} theme`}
-              className='mx-4 group-hover:underline group-hover:decoration-portfolio-accent'
+              className='mx-4 group-hover:underline group-hover:decoration-accent'
             >
               {theme.charAt(0).toUpperCase() + theme.slice(1)}
             </button>

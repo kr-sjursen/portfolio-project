@@ -30,8 +30,8 @@ export function FeaturedProjects() {
         <section
           id='no-projects'
           className='
-            px-4 py-6 bg-portfolio-secondary
-            border border-portfolio-tertiary rounded-lg
+            px-4 py-6 bg-surface
+            border border-muted rounded-lg
           '
           aria-labelledby='no-projects-title'
         >

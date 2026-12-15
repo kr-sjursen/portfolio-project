@@ -23,8 +23,8 @@ export function Hero() {
       </h1>
       <div className='
         flex flex-col sm:flex-row gap-2 order-first text-lg hover:cursor-default
-        text-portfolio-accent *:hover:text-portfolio-accent-light
-        *:not-aria-hidden:hover:underline *:hover:decoration-portfolio-accent
+        text-accent *:hover:text-accent-light
+        *:not-aria-hidden:hover:underline *:hover:decoration-accent
         *:hover:underline-offset-2 font-mono
       '>
         <span>Web developer</span>
@@ -44,12 +44,12 @@ export function Hero() {
         <LinkButton
           Path='#projects'
           Text='View my projects' 
-          className='focus:outline-portfolio-secondary'
+          className='focus:outline-surface'
         />
         <LinkButton // TODO: Have look like a normal link.
           Path='#contact'
           Text='Contact me'
-          className='bg-portfolio-primary! hover:bg-portfolio-secondary! text-kv-white! border-portfolio-tertiary! hover:border-portfolio-accent!'
+          className='bg-transparent! hover:bg-transparent! text-kv-white! border-muted! hover:border-accent!'
         />
       </div>
     </div>

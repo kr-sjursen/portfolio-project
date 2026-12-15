@@ -10,7 +10,7 @@ interface LogoProps {
 export function Logo({ className, hasLink = true }: LogoProps) {
   const logo = (
     <BsArchiveFill
-      className='h-6 w-6 group-hover:text-portfolio-accent'
+      className='h-6 w-6 group-hover:text-accent-light'
       aria-label='Logo'
     />
   )
@@ -19,7 +19,7 @@ export function Logo({ className, hasLink = true }: LogoProps) {
     <Link
       href='/'
       className={`
-        group flex items-center hover:text-portfolio-accent
+        group flex items-center hover:text-accent-light
         ${className}
       `}
     >

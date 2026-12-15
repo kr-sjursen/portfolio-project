@@ -16,7 +16,7 @@ export function Education() {
           <p>I studied at the University of Bergen and graduated in 2025.</p>
           <p>Relevant courses: PHP, history of the digital age, culture</p>
         </li>
-        {/*<li>
+        <li>
           <h4>Folkehøgskole</h4>
           <p className='text-sm font-light'>2020-2021</p>
           <p>I spent a year at <a href='https://risoy.fhs.no/' rel='noopener' target='_blank'>Risør Folkehøgskole</a>, attending their <span className='italic'>Tegne, Male, Reise</span> course.</p>
@@ -28,7 +28,7 @@ export function Education() {
           <p className='text-sm font-light'>2017-2020</p>
           <p>I studied <span className='italic'>media og kommunikasjon</span> at Garnes VGS for two years, followed by a year of <span className='italic'>General studies</span> to receive my <span className='italic'>General University Admissions Certification</span> at Åsane VGS.</p>
           <p>Relevant courses: media studies, communication, design</p>
-        </li>*/}
+        </li>
       </ul>
     </section>
   );

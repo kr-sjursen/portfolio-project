@@ -24,9 +24,9 @@ export function ContactCard({ Contact, Type, Subtitle }: ContactCardProps) {
     <li
       className='
         group relative flex flex-row items-center gap-2 px-6 py-4
-        bg-portfolio-secondary
-        border border-portfolio-tertiary rounded-lg
-        hover:border-portfolio-accent
+        bg-surface
+        border border-muted rounded-lg
+        hover:border-accent
       '
       aria-labelledby={`contact-${Type}`}
     >
@@ -49,7 +49,7 @@ export function ContactCard({ Contact, Type, Subtitle }: ContactCardProps) {
       </div>
       <span
         // TODO: Consider adding an animation on hover
-        className='order-first mr-2 group-hover:text-portfolio-accent'
+        className='order-first mr-2 group-hover:text-accent'
         aria-hidden='true'
       >
         {icon}

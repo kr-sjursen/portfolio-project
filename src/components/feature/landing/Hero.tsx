@@ -12,7 +12,7 @@ export function Hero() {
   <section
     id='hero'
     className='
-      flex flex-row gap-10 mx-8 mt-24 px-6 pt-16 pb-42 justify-between
+      flex flex-col sm:flex-row gap-10 mx-8 mt-24 px-6 pt-16 pb-42 justify-between
       border-b border-muted
     '
     aria-labelledby='hero-title'

@@ -14,11 +14,19 @@ export function Accessibility() {
       id='accessibility'
       aria-labelledby='accessibility-title'
       className='
-        flex flex-col gap-10 px-14 pt-16 pb-20 justify-between
+        grid grid-flow-row grid-cols-[auto_1fr]
+        gap-8 px-14 pt-16 pb-20 justify-between
         bg-surface
       '
     >
-      <div className='flex flex-col gap-2'>
+      <div
+        className='
+          block row-span-2 min-h-50 h-full w-2
+          bg-portfolio-accent rounded-l-full
+        '
+        aria-hidden='true'
+      />
+      <div className='flex flex-col gap-2 col-span-1 pt-1'>
         <HeadingSubheading
           title={
             <>
@@ -61,9 +69,10 @@ export function Accessibility() {
       <section
         id='accessibility-simple'
         aria-labelledby='accessibility-simple-title'
+        className='col-span-1 pb-1'
       >
         <h3 id='accessibility-simple-title' className='text-2xl'>
-          Keep it simple. Make it accessible
+          Accessibility and simplicity
         </h3>
         <div className='flex flex-col gap-4 max-w-prose'>
           <p>

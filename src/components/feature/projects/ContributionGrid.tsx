@@ -33,6 +33,7 @@ export function ContributionGrid({ weeks }: { weeks: Week[] }) {
   // TODO: Fix touch interactions being explicitly excluded from pointer-based tooltip activation.
   // TODO: Improve layout and fix cells not being 1:1 aspect ratio
   // TODO: Consider hiding the day labels.
+  // TODO: Change contribution colors to match theme.
   return (
     <div className='
       relative flex justify-center order-1 overflow-x-auto

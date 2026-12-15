@@ -31,11 +31,11 @@ export const projects: projectItem[] = [
     featured: true,
   },
   {
-    slug: 'example-project',
-    title: 'Example Project',
+    slug: 'adhd-planner',
+    title: 'ADHD Planner',
     projectLink: 'https://example.com',
-    description: 'An example project.',
-    stack: ['PHP'],
+    description: 'A daily planner for ADHD, with a pomodoro timer.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
 
     hasImage: false,
     hasGithub: false,

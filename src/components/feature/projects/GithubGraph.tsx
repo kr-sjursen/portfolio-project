@@ -159,9 +159,8 @@ export async function GithubGraph() {
     <section
       id='github-contributions'
       className='
-        flex flex-col w-full pt-4 pb-6
-        bg-surface
-        border border-muted
+        flex flex-col w-fit pt-4 pb-6 px-4
+        bg-surface rounded-lg mx-auto
       '
       aria-labelledby='github-contributions-title'
     >

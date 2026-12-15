@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LuMenu, LuX } from 'react-icons/lu';
 import { Logo } from '@/components/Logo';
 import { SkipLink } from '@/components/navigation/SkipLink';
@@ -26,41 +26,44 @@ const links = [
   }
 ];
 
-// TODO: Clean up menu handling logic
-// TODO: Try to use Node.contains() instead of composedPath()
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navigationRef = useRef<HTMLUListElement>(null);
 
-  // Escape key closes menu
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+    if (!menuOpen) return;
+
+    const closeOnOutsideInteraction = (event: MouseEvent | FocusEvent) => {
+      const target = event.target;
+
+      if (!(target instanceof Node)) return;
+
+      if (
+        menuButtonRef.current?.contains(target) ||
+        navigationRef.current?.contains(target)
+      ) {
+        return;
+      }
+
+      setMenuOpen(false);
     };
 
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
-
-  // Close menu on outside focus
-  useEffect(() => {
-    const onFocus = (e: FocusEvent) => {
-      if (menuOpen && !e.composedPath().includes(document.getElementById('primary-navigation')!)) {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
         setMenuOpen(false);
       }
     };
-    document.addEventListener('focusin', onFocus);
-    return () => document.removeEventListener('focusin', onFocus);
-  }, [menuOpen]);
 
-  // Close menu on outside click
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (menuOpen && !e.composedPath().includes(document.getElementById('primary-navigation')!)) {
-        setMenuOpen(false);
-      }
+    document.addEventListener('keydown', closeOnEscape);
+    document.addEventListener('click', closeOnOutsideInteraction);
+    document.addEventListener('focusin', closeOnOutsideInteraction);
+
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      document.removeEventListener('click', closeOnOutsideInteraction);
+      document.removeEventListener('focusin', closeOnOutsideInteraction);
     };
-    document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
   }, [menuOpen]);
 
   return (
@@ -90,12 +93,13 @@ export function Header() {
 
         <button
           type='button'
-          className='ml-auto flex h-11 w-11 items-center justify-center sm:hidden hover:text-portfolio-accent rounded-xs focus:outline-1 focus:outline-offset-3 focus:outline-portfolio-accent'
+          ref={menuButtonRef}
           title={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={menuOpen}
           aria-controls='primary-navigation'
           onClick={() => setMenuOpen((open) => !open)}
+          className='ml-auto flex h-11 w-11 items-center justify-center sm:hidden hover:text-portfolio-accent rounded-xs focus:outline-1 focus:outline-offset-3 focus:outline-portfolio-accent'
         >
           {menuOpen
             ? <LuX
@@ -110,6 +114,7 @@ export function Header() {
         </button>
 
         <ul
+          ref={navigationRef}
           id='primary-navigation'
           className={`
             absolute left-0 top-full w-full flex-col gap-0 justify-end text-center

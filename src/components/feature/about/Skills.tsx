@@ -9,11 +9,11 @@ export function Skills() {
   return (
     <section
       id='technical-skills'
-      className=''
+      className='flex flex-col gap-6'
       aria-labelledby='technical-skills-title'
     >
       <h3 id='technical-skills-title' className='text-3xl'>
-        My toolkit
+        Technical toolkit
       </h3>
       <ul className=''>
         <li>

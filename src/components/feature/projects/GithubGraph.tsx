@@ -160,7 +160,7 @@ export async function GithubGraph() {
       id='github-contributions'
       className='
         flex flex-col w-fit pt-4 pb-6 px-4
-        bg-surface rounded-lg mx-auto
+        bg-surface rounded-lg mx-auto max-w-full min-w-0
       '
       aria-labelledby='github-contributions-title'
     >

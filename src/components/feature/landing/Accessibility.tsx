@@ -14,7 +14,7 @@ export function Accessibility() {
       id='accessibility'
       aria-labelledby='accessibility-title'
       className='
-        grid grid-flow-row grid-cols-[auto_1fr]
+        flex flex-col sm:grid grid-flow-row grid-cols-[auto_1fr]
         gap-8 px-14 pt-16 pb-20 justify-between
         bg-surface
       '

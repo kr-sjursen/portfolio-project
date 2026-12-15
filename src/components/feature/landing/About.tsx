@@ -30,8 +30,8 @@ export function About() {
       id='about'
       aria-labelledby='about-title'
       className='
-        grid grid-flow-row grid-cols-3
-        gap-x-6 gap-y-8 mx-8 px-6 pt-16 pb-20
+        flex flex-col sm:grid sm:grid-flow-row sm:grid-cols-3
+        sm:gap-x-6 gap-y-8 mx-8 px-6 pt-16 pb-20
       '
     >
       <HeadingSubheading
@@ -83,7 +83,7 @@ export function About() {
       '>
         <Education />
       </div>
-      <div className='col-span-3'>
+      <div className='col-span-3 min-w-0'>
         <Skills />
       </div>
     </section>

@@ -5,20 +5,22 @@ import { LuArrowUp } from 'react-icons/lu';
 
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
-  const [bottom, setBottom] = useState(16);
+  const [bottom, setBottom] = useState(24);
 
   useEffect(() => {
     const footer = document.getElementById('site-footer');
+
     if (!footer) {
       console.error('ScrollToTop: site footer not found');
       return;
     }
 
-    function updatePosition() {
+    const updatePosition = () => {
       setIsVisible(window.scrollY > 100);
-      const footerTop = footer!.getBoundingClientRect().top;
-      setBottom(Math.max(16, window.innerHeight - footerTop + 16));
-    }
+      setBottom(
+        Math.max(24, window.innerHeight - footer.getBoundingClientRect().top + 24)
+      );
+    };
 
     updatePosition();
     window.addEventListener('scroll', updatePosition, { passive: true });
@@ -31,6 +33,9 @@ export function ScrollToTop() {
   }, []);
 
   function scrollToTop() {
+    const homeLink = document.querySelector<HTMLAnchorElement>(
+      'header a[href="/"]'
+    );
     const reducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
@@ -39,33 +44,39 @@ export function ScrollToTop() {
       top: 0,
       behavior: reducedMotion ? 'instant' : 'smooth',
     });
+    homeLink?.focus({ preventScroll: true });
   }
 
-  if (!isVisible) return null;
-
-  // TODO: Add soft animation on appear and disappear
-  // TODO: Ensure that the active element is sent to top after button press
   return (
     <div
-      className='fixed right-6 sm:right-4 z-99'
-      style={{ bottom: `max(1.5rem, ${bottom}px)` }}
+      className={`
+        fixed right-6 z-99 sm:right-4
+        transition-[opacity,transform] duration-200 motion-reduce:transition-none
+        ${
+          isVisible
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-2 opacity-0'
+        }
+      `}
+      style={{ bottom: `${bottom}px` }}
+      aria-hidden={!isVisible}
+      inert={!isVisible}
     >
       <button
+        type='button'
+        tabIndex={isVisible ? 0 : -1}
         onClick={scrollToTop}
-        title='Scroll to top'
+        aria-label='Scroll to top'
         className='
-          group flex flex-row justify-center items-center p-2 w-14 h-14 sm:w-18 sm:h-18 text-base bg-accent border-2
-          rounded-full! hover:bg-accent-light
-          focus:bg-accent-light focus:outline-2 -outline-offset-2
-          focus:outline-accent-light motion-safe:hover:scale-110
-          duration-300 ease-in-out transition-all
+          group flex h-14 w-14 items-center justify-center rounded-full bg-accent
+          text-base hover:bg-accent-light focus:bg-accent-light
+          focus:outline-2 focus:-outline-offset-2 focus:outline-accent-light
+          motion-safe:transition-transform motion-safe:duration-300
+          motion-safe:ease-in-out motion-safe:hover:scale-110 sm:h-18 sm:w-18
         '
       >
         <LuArrowUp
-          className='
-            w-8 h-8 motion-safe:group-hover:scale-125 duration-300 ease-in-out
-            transition-all
-          '
+          className='h-8 w-8 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-in-out motion-safe:group-hover:scale-125'
           aria-hidden='true'
         />
       </button>

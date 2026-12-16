@@ -1,16 +1,19 @@
-import { Suspense } from 'react';
 import { connection } from 'next/server';
 import { cacheLife } from 'next/cache';
 import { ContributionGrid } from './ContributionGrid';
 
-// TODO: Clean up the file and maybe move Streak elsewhere
-// TODO: Consider adding an explanation for the contribution color.
+type ContributionLevel =
+  | 'NONE'
+  | 'FIRST_QUARTILE'
+  | 'SECOND_QUARTILE'
+  | 'THIRD_QUARTILE'
+  | 'FOURTH_QUARTILE';
 
 type ContributionDay = {
   date: string;
   weekday: number;
   contributionCount: number;
-  color: string;
+  contributionLevel: ContributionLevel;
 };
 
 type ContributionCalendar = {
@@ -22,7 +25,7 @@ type ContributionCalendar = {
 
 type GitHubResponse = {
   data?: {
-    user: {
+    user?: {
       contributionsCollection: {
         contributionCalendar: ContributionCalendar;
       };
@@ -44,7 +47,7 @@ const query = `
               date
               weekday
               contributionCount
-              color
+              contributionLevel
             }
           }
         }
@@ -53,65 +56,18 @@ const query = `
   }
 `;
 
-function getCurrentStreak(days: ContributionDay[]): number {
-  const today = new Date().toISOString().slice(0, 10);
-  const pastDays = days.filter((day) => day.date <= today);
-
-  let index = pastDays.length - 1;
-
-  // Today with no contributions yet doesn't break the streak
-  if (index >= 0 && pastDays[index].contributionCount === 0) {
-    index--;
-  }
-
-  let streak = 0;
-  while (index >= 0 && pastDays[index].contributionCount > 0) {
-    streak++;
-    index--;
-  }
-
-  return streak;
-}
-
-async function Streak({ days }: { days: ContributionDay[] }) {
-  await connection(); // opt into request-time rendering so new Date() is allowed
-  const streak = getCurrentStreak(days);
-
-  return (
-    <p
-      className='
-        flex w-full px-4 py-2 pr-6
-        bg-surface border border-muted rounded-lg
-      '
-      title='Current streak'
-    >
-      <span className='mr-2'>Current streak:</span>
-      {streak} {streak === 1 ? 'day' : 'days'}
-      <span
-        className='order-first pr-1'
-        aria-hidden='true'
-      >
-        &#128293;
-      </span>
-    </p>
-  );
-}
-
 async function getContributionCalendar(): Promise<ContributionCalendar> {
   'use cache';
   cacheLife('hours');
 
   const token = process.env.GITHUB_TOKEN;
-
-  if (!token) {
-    throw new Error('GITHUB_TOKEN is not configured');
-  }
+  if (!token) throw new Error('GITHUB_TOKEN is not configured');
 
   const response = await fetch('https://api.github.com/graphql', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       query,
@@ -127,11 +83,12 @@ async function getContributionCalendar(): Promise<ContributionCalendar> {
 
   if (result.errors?.length) {
     throw new Error(
-      `GitHub GraphQL error: ${result.errors.map((error) => error.message).join(', ')}`
-    )
+      `GitHub GraphQL error: ${result.errors.map(({ message }) => message).join(', ')}`
+    );
   }
 
-  const calendar = result.data?.user?.contributionsCollection.contributionCalendar;
+  const calendar =
+    result.data?.user?.contributionsCollection.contributionCalendar;
 
   if (!calendar) {
     throw new Error('GitHub contribution calendar not found');
@@ -144,43 +101,52 @@ export async function GithubGraph() {
   await connection();
 
   let calendar: ContributionCalendar;
+
   try {
     calendar = await getContributionCalendar();
   } catch (error) {
     console.error('Unable to load GitHub contributions:', error);
-    // TODO: Style this message better
-    // TODO: Offer a solution? (link to GitHub profile?)
-    return <p>GitHub contributions are temporarily unavailable.</p>;
+
+    return (
+      <p className='
+        mx-auto rounded-lg border border-muted bg-surface px-4 py-3 text-center
+      '>
+        GitHub activity is temporarily unavailable.{' '}
+        <a
+          className='text-accent underline'
+          href='https://github.com/kr-sjursen'
+        >
+          Visit my GitHub profile.
+        </a>
+      </p>
+    );
   }
-  const days = calendar.weeks.flatMap((week) => week.contributionDays);
-  const activeDays = days.filter((day) => day.contributionCount > 0).length;
+
+  const weeks = calendar.weeks.slice(-WEEKS_TO_SHOW);
+  const contributionLabel =
+    calendar.totalContributions === 1 ? 'contribution' : 'contributions';
 
   return (
     <section
       id='github-contributions'
       className='
-        flex flex-col w-fit pt-4 pb-6 px-4
-        bg-surface rounded-lg mx-auto max-w-full min-w-0
+        mx-auto flex flex-col w-fit min-w-0 max-w-full px-4 pt-4 pb-6 rounded-lg
+        bg-surface
       '
       aria-labelledby='github-contributions-title'
     >
       <h2
         id='github-contributions-title'
-        className='order-first text-xl! text-center'
+        className='order-first text-center text-xl!'
       >
         GitHub Activity
       </h2>
-      {/*
-      <p className='order-2'>{calendar.totalContributions} contributions in the past year</p>
-      <p className='order-3'>{activeDays} active days in the past year</p>
-      <div className='order-4'>
-        <Suspense fallback='Current streak: …'>
-          <Streak days={days} />
-        </Suspense>
-      </div>
-      */}
 
-      <ContributionGrid weeks={calendar.weeks.slice(-WEEKS_TO_SHOW)} />
+      <p className='mt-2 text-center text-sm text-muted'>
+        {calendar.totalContributions} {contributionLabel} in the past year
+      </p>
+
+      <ContributionGrid weeks={weeks} />
     </section>
   );
 }
